@@ -1,0 +1,739 @@
+/* =========================================================================
+   style.css  -  the one shared stylesheet for every page  (2010 style)
+   -------------------------------------------------------------------------
+   Late-2000s "windows.com" look: a light sheet with a glossy dark-navy
+   masthead, nav bar and hero, white glossy cards, a grey sitemap band and a
+   footer that fades out into the light grey page.
+
+   SAME IN EVERY BROWSER: every gloss, rounded corner, shadow and fade is an
+   image (tools\make-images-2010.ps1 -> images\t2010-*, plus the icon sprites
+   from tools\make-images.ps1). This file only places them with plain CSS 2.1
+   that IE6-8 understand: no CSS3 gradients, rounded corners, box/text
+   shadows or filters.
+     _property -> IE6 only (GIF copies; IE6 skips the soft shadow/fade PNGs)
+     *property -> IE6 and IE7 only
+     zoom: 1   -> gives an element "hasLayout" in IE6/7
+   Drop-down menus use li:hover (IE7+); in IE6 the top links still work.
+
+   The page shell (masthead, nav, sitemap, footer) is the same on every page:
+   tools\dev\shell.ps1 writes it (the generators call it). The old "classic
+   black glass" style is archived in archive\classic-black-glass\.
+   ========================================================================= */
+
+/* ---------- reset + base ---------------------------------------------- */
+* { margin: 0; padding: 0; }
+body {
+    background: #dfe3e9;   /* light grey page; the sheet sits on it */
+    color: #333;
+    font: 13px/1.45 "Segoe UI", Tahoma, Arial, sans-serif;
+}
+a { color: #0e5bb5; text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { border: 0; vertical-align: top; }
+ul { list-style: none; }
+table { border-collapse: collapse; }
+.clearfix:after { content: "."; display: block; height: 0; clear: both; visibility: hidden; }
+.clearfix { zoom: 1; }
+
+/* ---------- the sheet ------------------------------------------------------
+   #sheet is 1004px: the 960px sheet plus a 22px shadow each side.
+   #sheet-body carries the side shadows (repeat-y); #footer is the end of
+   the sheet, one image where the sheet AND its shadows fade out together. */
+#sheet { width: 1004px; margin: 0 auto; }
+#sheet-body {
+    padding: 0 22px;
+    background: url(../images/t2010-shadow-v2.png) repeat-y 0 0;
+    _background: none;
+}
+#page { background: #fff; }
+
+/* ---------- masthead -------------------------------------------------------- */
+#mast {
+    position: relative;
+    height: 72px;
+    background: #0e2244 url(../images/t2010-mast-v2.png) repeat-x 0 0;
+    _background-image: url(../images/t2010-mast-v2.gif);
+}
+#mast .brand { position: absolute; left: 18px; top: 6px; height: 60px; color: #fff; text-decoration: none; }
+#mast .brand img { float: left; }
+#mast .brand span {
+    float: left;
+    margin: 13px 0 0 6px;
+    font: 30px/34px "Segoe UI Light", "Segoe UI", Tahoma, Arial, sans-serif;
+    color: #fff;
+}
+
+/* ---------- nav bar (sprite rows: normal 0, hover -34px, current -68px) ---- */
+#nav {
+    position: relative;
+    z-index: 50;
+    height: 34px;
+    background: #142e56 url(../images/t2010-nav-v2.png) repeat-x 0 0;
+    _background-image: url(../images/t2010-nav-v2.gif);
+}
+#nav ul { padding-left: 10px; }
+#nav li { float: left; position: relative; }
+#nav li a.top {
+    display: block;
+    height: 34px;
+    padding: 0 15px;
+    color: #fff;
+    font-size: 13px;
+    line-height: 34px;
+    text-decoration: none;
+}
+#nav li a.top:hover, #nav li:hover a.top {
+    background: #24497e url(../images/t2010-nav-v2.png) repeat-x 0 -34px;
+    _background-image: url(../images/t2010-nav-v2.gif);
+}
+#nav li a.current, #nav li:hover a.current {
+    background: #fff url(../images/t2010-nav-v2.png) repeat-x 0 -68px;
+    _background-image: url(../images/t2010-nav-v2.gif);
+    color: #10305f;
+}
+#nav li a.has-menu { padding-right: 24px; }
+#nav li a.has-menu em { position: absolute; right: 10px; top: 0; font-style: normal; font-size: 9px; color: #cfe2f8; }
+#nav li a.current em { color: #7d93b3; }
+/* drop-down (IE7+) */
+#nav li ul {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 34px;
+    width: 210px;
+    padding: 5px 0;
+    background: #fff;
+    border: 1px solid #b7c6da;
+    border-top: 0;
+    border-bottom: 2px solid #8fa5c2;
+}
+#nav li:hover ul { display: block; }
+#nav li ul li { float: none; }
+#nav li ul a { display: block; padding: 4px 14px; color: #1d3f6e; font-size: 12px; }
+#nav li ul a:hover { background: #e6eff9; text-decoration: none; }
+#nav li ul li.more { margin-top: 4px; padding-top: 4px; border-top: 1px solid #dde5ef; }
+
+
+/* =========================================================================
+   HOME PAGE (index.html)
+   ========================================================================= */
+
+/* hero (gradient, glass arc and logo glow are all in the image) */
+#hero {
+    position: relative;
+    height: 290px;
+    background: #112a50 url(../images/t2010-hero-v2.png) no-repeat 0 0;
+    _background-image: url(../images/t2010-hero-v2.gif);
+    color: #fff;
+    overflow: hidden;
+}
+#hero .hero-text { position: absolute; left: 44px; top: 46px; width: 530px; }
+#hero h1 {
+    margin: 0 0 10px;
+    font: 34px/40px "Segoe UI Light", "Segoe UI", Tahoma, Arial, sans-serif;
+    color: #fff;
+}
+#hero p { margin-bottom: 14px; font-size: 15px; line-height: 1.5; color: #e4effb; }
+#hero p strong { color: #fff; }
+#hero .hero-art { position: absolute; right: 70px; top: 60px; width: 150px; height: 134px; }
+#hero .hero-small { position: absolute; left: 44px; bottom: 14px; margin: 0; font-size: 11px; color: #b5d2f0; }
+
+/* glossy buttons, sliding doors (34px rows: white 0, white hover -34,
+   navy -68, navy hover -102). The <a> shows t2010-cta-l.png (16px left caps
+   only), its <span> t2010-cta-r.png from the right. Two images so nothing
+   square shows through the rounded corners. */
+#hero p.ctas { height: 34px; }
+a.cta {
+    float: left;
+    margin-right: 10px;
+    padding-left: 16px;
+    background: url(../images/t2010-cta-l.png) no-repeat 0 0;
+    _background-image: url(../images/t2010-cta-l.gif);
+    color: #10305f;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+a.cta span {
+    display: block;
+    height: 34px;
+    padding-right: 18px;
+    line-height: 31px;
+    background: url(../images/t2010-cta-r.png) no-repeat right 0;
+    _background-image: url(../images/t2010-cta-r.gif);
+    cursor: pointer;
+}
+a.cta:hover { background-position: 0 -34px; text-decoration: none; }
+a.cta:hover span { background-position: right -34px; }
+a.cta-blue { background-position: 0 -68px; color: #fff; }
+a.cta-blue span { background-position: right -68px; }
+a.cta-blue:hover { background-position: 0 -102px; }
+a.cta-blue:hover span { background-position: right -102px; }
+
+/* "jump to" bar under the hero (37px image incl. bottom line) */
+#infobar {
+    height: 18px;
+    padding: 9px 20px 10px;
+    background: #f1f5fa url(../images/t2010-infobar.png) repeat-x 0 0;
+    _background-image: url(../images/t2010-infobar.gif);
+    color: #555;
+    font-size: 12px;
+    line-height: 18px;
+}
+#infobar strong { color: #333; }
+#infobar a { padding: 0 4px; }
+#infobar span { color: #b3bfcd; }
+
+/* promos + highlights */
+#promos { padding: 18px 20px 10px; }
+#promo-cards { float: left; width: 630px; }
+#highlights { float: right; width: 270px; }
+
+.promo {
+    float: left;
+    width: 196px;
+    height: 190px;
+    margin-right: 9px;
+    position: relative;
+    background: url(../images/t2010-promo-v4.png) no-repeat 0 0;
+    _background-image: url(../images/t2010-promo-v4.gif);
+    color: #555;
+}
+.promo-last { margin-right: 0; }
+.promo .icon { position: absolute; left: 14px; top: 12px; }
+.promo h3 {
+    position: absolute;
+    left: 14px;
+    right: 12px;
+    top: 98px;
+    margin: 0;
+    color: #1d3f6e;
+    font: 16px/20px "Segoe UI", Tahoma, Arial, sans-serif;
+}
+.promo p { position: absolute; left: 14px; right: 12px; top: 122px; margin: 0; font-size: 12px; line-height: 1.35; }
+.promo a.more { position: absolute; left: 14px; bottom: 10px; color: #0e5bb5; font-size: 12px; }
+
+/* icon sprites */
+.ico-os   { display: block; width: 84px; height: 76px; background: url(../images/os-logos-tint-v2.png) no-repeat -336px 0; _background-image: url(../images/os-logos-tint-v2.gif); }
+.ico-gs   { display: block; width: 60px; height: 64px; background: url(../images/guide-icons-v3.png) no-repeat 0 0; _background-image: url(../images/guide-icons-v3.gif); }
+/* traced social logos, 60x64 cells: TikTok 0, YouTube -60, Twitter -120, GitHub -180, Discord -240 */
+.ico-social { display: block; width: 60px; height: 64px; background: url(../images/social-logos-tint-v3.png) no-repeat 0 0; _background-image: url(../images/social-logos-tint-v3.gif); }
+.ico-youtube { background-position: -60px 0; }
+.ico-github  { background-position: -180px 0; }
+/* Discord: traced from XMTLXY's app.ico into the same see-through glass (cell 4) */
+.ico-discord { display: block; width: 60px; height: 64px; background: url(../images/social-logos-tint-v3.png) no-repeat -240px 0; _background-image: url(../images/social-logos-tint-v3.gif); }
+/* project icons, 64x88 cells: xSpec32 0, WhatsApp -64, Wave7 -128, Reboot -192, XPyFi -256, PCSX2 -320 */
+.ico-proj { display: block; width: 64px; height: 88px; background: url(../images/proj-icons-v11.png) no-repeat 0 0; _background-image: url(../images/proj-icons-v11.gif); }
+
+/* highlights box = glossy rounded header image + bordered body + rounded foot image */
+#highlights h6 {
+    height: 33px;
+    padding: 0 12px;
+    background: url(../images/t2010-hl-head-v2.png) no-repeat 0 0;
+    _background-image: url(../images/t2010-hl-head-v2.gif);
+    color: #fff;
+    font: 15px/32px "Segoe UI", Tahoma, Arial, sans-serif;
+}
+#highlights .hl-body { background: #fff; border-left: 1px solid #c4d2e3; border-right: 1px solid #c4d2e3; }
+#highlights .hl-foot {
+    height: 8px;
+    overflow: hidden;
+    background: url(../images/t2010-hl-foot.png) no-repeat 0 0;
+    _background-image: url(../images/t2010-hl-foot.gif);
+}
+#highlights ul { padding: 4px 11px 0; }
+#highlights li { position: relative; padding: 5px 0 5px 14px; border-bottom: 1px dotted #dde5ef; }
+#highlights li b { position: absolute; left: 0; top: 5px; color: #f19a12; }
+#highlights li em { display: block; color: #888; font-size: 11px; font-style: normal; }
+
+/* projects: in the left column under the promos (beside Highlights), same
+   196px card grid as the promos */
+#projects-strip { clear: both; padding-top: 16px; }
+#projects-strip h2 {
+    margin: 0 0 10px;
+    color: #1d3f6e;
+    font: 20px/26px "Segoe UI Light", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+.pcard {
+    float: left;
+    width: 118px;   /* 196px card - 78px left padding for the icon */
+    height: 94px;
+    padding: 10px 0 0 78px;
+    margin-right: 9px;
+    overflow: hidden;
+    position: relative;
+    background: url(../images/t2010-pcard-v3.png) no-repeat 0 0;
+    _background-image: url(../images/t2010-pcard-v3.gif);
+}
+.pcard-last { margin-right: 0; }
+.pcard .ico-proj { position: absolute; left: 8px; top: 8px; }
+.pcard h3 { margin: 0 0 3px; color: #1d3f6e; font-size: 13px; line-height: 16px; }
+.pcard h3 a { color: #1d3f6e; }
+.pcard p { margin: 0; padding-right: 8px; font-size: 11px; line-height: 1.35; color: #555; }
+.pcard .soon { color: #b86d00; font-weight: bold; }
+
+
+/* =========================================================================
+   CONTENT PAGES (everything except the home page)
+   ========================================================================= */
+
+/* the white content area; the old panel wrappers are kept in the markup but
+   are now just plain blocks (their glass images belong to the old style) */
+#content { padding: 22px 30px 12px; }
+.panel { margin-bottom: 10px; }
+.panel-top, .panel-bottom { display: none; }
+.panel-body, .panel-gloss { padding: 0; background: none; }
+
+/* typography */
+h1 {
+    margin: 0 0 8px;
+    color: #1d3f6e;
+    font: 28px/34px "Segoe UI Light", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+h2 {
+    margin: 16px 0 8px;
+    color: #1d3f6e;
+    font: 19px/24px "Segoe UI", Tahoma, Arial, sans-serif;
+}
+h3 { margin: 12px 0 4px; color: #24497e; font-size: 14px; }
+p { margin: 0 0 12px; }
+.lead { color: #555; font-size: 15px; }
+.small { color: #777; font-size: 11px; }
+strong { color: inherit; }
+
+/* columns (content inner width is 900px) */
+.col-main  { float: left; display: inline; width: 560px; }
+.col-side  { float: right; display: inline; width: 280px; }
+.col-third { float: left; display: inline; width: 280px; margin-right: 30px; }
+.col-third-last { margin-right: 0; }
+
+/* buttons: same glossy sliding-door images as the home page's buttons.
+   <a class="btn"><span>Label</span></a>          navy (main action)
+   <a class="btn btn-blue"><span>Label</span></a> white (secondary)
+   (class names kept from the old style so the markup stays stable) */
+.btn {
+    display: -moz-inline-stack;
+    display: inline-block;
+    zoom: 1;
+    *display: inline;
+    height: 34px;
+    margin: 0 8px 6px 0;
+    padding-left: 16px;
+    vertical-align: middle;
+    background: url(../images/t2010-cta-l.png) no-repeat 0 -68px;
+    _background-image: url(../images/t2010-cta-l.gif);
+    color: #fff;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 31px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.btn span {
+    display: block;
+    height: 34px;
+    padding-right: 16px;
+    background: url(../images/t2010-cta-r.png) no-repeat right -68px;
+    _background-image: url(../images/t2010-cta-r.gif);
+}
+.btn:hover { background-position: 0 -102px; color: #fff; text-decoration: none; }
+.btn:hover span { background-position: right -102px; }
+.btn-blue { background-position: 0 0; color: #10305f; }
+.btn-blue span { background-position: right 0; }
+.btn-blue:hover { background-position: 0 -34px; color: #10305f; }
+.btn-blue:hover span { background-position: right -34px; }
+.buttons { padding-top: 6px; }
+
+/* downloads table: glossy navy header row (the nav bar's image), light rows */
+table.downloads {
+    width: 100%;
+    margin: 10px 0 16px;
+    border-collapse: collapse;
+}
+table.downloads th {
+    height: 34px;
+    padding: 0 12px;
+    background: #142e56 url(../images/t2010-nav-v2.png) repeat-x 0 0;
+    _background-image: url(../images/t2010-nav-v2.gif);
+    color: #fff;
+    font-size: 12px;
+    text-align: left;
+}
+table.downloads td {
+    padding: 12px 12px 8px;
+    border-bottom: 1px solid #dde5ef;
+    vertical-align: middle;
+}
+table.downloads tr:hover td { background: #f2f6fb; }
+table.downloads td.dl-icon-cell { width: 48px; padding-right: 4px; }
+table.downloads td.dl-name strong {
+    display: block;
+    color: #1d3f6e;
+    font-size: 15px;
+    font-weight: normal;
+}
+table.downloads td.dl-name span { color: #666; font-size: 12px; }
+table.downloads td.dl-ver,
+table.downloads td.dl-size { color: #666; font-size: 12px; white-space: nowrap; }
+table.downloads td.dl-action { text-align: right; white-space: nowrap; }
+table.downloads td.dl-action .btn { margin: 0; }
+
+/* 48x64 download icons (incl. reflection) */
+.dl-icon {
+    display: block;
+    width: 48px;
+    height: 64px;
+    background: url(../images/dl-icons-v7.png) no-repeat 0 0;
+    _background-image: url(../images/dl-icons-v7.gif);
+}
+.dl-icon-zip { background-position: -48px 0; }
+.dl-icon-img { background-position: -96px 0; }
+.dl-icon-iso { background-position: -144px 0; }
+.dl-icon-office { background-position: -192px 0; }
+/* see-through Windows logos (84x76 cells laid out at 60x64).
+   Cells: 11, 10, 8.1, 8, 7, Vista, XP, 9x, 3.1, 2.x, 1.0, 2000, Me */
+.os-tint {
+    display: block;
+    width: 60px;
+    height: 64px;
+    padding: 6px 12px;
+    margin: -6px -12px;
+    background: url(../images/os-logos-tint-v2.png) no-repeat 0 0;
+    _background-image: url(../images/os-logos-tint-v2.gif);
+}
+.os-tint-w11    { background-position: -0px 0; }
+.os-tint-w10    { background-position: -84px 0; }
+.os-tint-w81    { background-position: -168px 0; }
+.os-tint-w8     { background-position: -252px 0; }
+.os-tint-w7     { background-position: -336px 0; }
+.os-tint-vista  { background-position: -420px 0; }
+.os-tint-xp     { background-position: -504px 0; }
+.os-tint-9x     { background-position: -588px 0; }
+.os-tint-31     { background-position: -672px 0; }
+.os-tint-2x     { background-position: -756px 0; }
+.os-tint-1x     { background-position: -840px 0; }
+.os-tint-2000   { background-position: -924px 0; }
+.os-tint-me     { background-position: -1008px 0; }
+/* matching Office logos (60x64): 95-XP jigsaw, 2003-2007, 2010, 2013-now */
+.off-icon {
+    display: block;
+    width: 60px;
+    height: 64px;
+    background: url(../images/office-logos-tint-v3.png) no-repeat 0 0;
+    _background-image: url(../images/office-logos-tint-v3.gif);
+}
+.off-95   { background-position: 0 0; }
+.off-2007 { background-position: -60px 0; }
+.off-2010 { background-position: -120px 0; }
+.off-2013 { background-position: -180px 0; }
+/* one disc colour per Windows / Office version */
+.dl-icon-w11   { background-position: -240px 0; }
+.dl-icon-w10   { background-position: -288px 0; }
+.dl-icon-w81   { background-position: -336px 0; }
+.dl-icon-w8    { background-position: -384px 0; }
+.dl-icon-w7    { background-position: -432px 0; }
+.dl-icon-vista { background-position: -480px 0; }
+.dl-icon-xp    { background-position: -528px 0; }
+.dl-icon-w2000 { background-position: -576px 0; }
+.dl-icon-wme   { background-position: -624px 0; }
+.dl-icon-w98   { background-position: -672px 0; }
+.dl-icon-nt4   { background-position: -720px 0; }
+.dl-icon-w95   { background-position: -768px 0; }
+.dl-icon-nt3   { background-position: -816px 0; }
+.dl-icon-w3x   { background-position: -864px 0; }
+.dl-icon-w2x   { background-position: -912px 0; }
+.dl-icon-w1x   { background-position: -960px 0; }
+.dl-icon-o2024 { background-position: -1008px 0; }
+.dl-icon-o2021 { background-position: -1056px 0; }
+.dl-icon-o2019 { background-position: -1104px 0; }
+.dl-icon-o2016 { background-position: -1152px 0; }
+.dl-icon-o2013 { background-position: -1200px 0; }
+.dl-icon-o2010 { background-position: -1248px 0; }
+.dl-icon-o2007 { background-position: -1296px 0; }
+.dl-icon-o2003 { background-position: -1344px 0; }
+.dl-icon-oxp   { background-position: -1392px 0; }
+.dl-icon-o95   { background-position: -1440px 0; }
+
+/* ISO tables: an edition cell spans its version rows */
+table.downloads th.center,
+table.downloads td.dl-type { text-align: center; white-space: nowrap; }
+table.downloads tr.ver-mid td { border-bottom: 1px dotted #dde5ef; }
+table.downloads td.dl-group { border-bottom: 1px solid #dde5ef; }
+table.downloads td.dl-type .btn { margin: 0; }
+/* version + region drop-downs added by js/iso-picker.js and js/iso-region.js */
+select.ver-pick {
+    padding: 2px;
+    background: #fff;
+    border: 1px solid #b7c6da;
+    color: #333;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+}
+select.rg-pick { vertical-align: middle; margin-right: 4px; }
+table.downloads td.dl-type .rg-gb,
+table.downloads td.dl-type .rg-us { margin: 0 1px; }
+table.downloads td.dl-type .btn-cd { margin: 2px 0; }
+
+.na { color: #999; font-size: 12px; font-style: italic; white-space: nowrap; }
+
+/* notes */
+.info-note {
+    padding: 10px 14px;
+    background: #eef4fb;
+    border: 1px solid #b7c6da;
+    color: #1d3f6e;
+}
+.warn-note {
+    margin: 4px 0 14px;
+    padding: 8px 12px;
+    background: #fff8e1;
+    border: 1px solid #e0c35a;
+    color: #6b5410;
+    font-size: 12px;
+}
+.empty-note {
+    padding: 12px 14px;
+    border: 1px dashed #c4d2e3;
+    color: #888;
+    font-style: italic;
+}
+
+/* section headings between the download tables */
+h2.dl-section { margin-top: 22px; }
+h3.dl-sub {
+    margin: 12px 0 0;
+    color: #24497e;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* guide pages */
+.guide p strong { color: #1d3f6e; }
+.guide h3 { margin-top: 16px; color: #24497e; }
+/* one box per topic (CPU, GPU, Storage...) */
+.guide-box {
+    margin: 0 0 16px;
+    padding: 14px 20px 4px;
+    background: #f7f9fc;
+    border: 1px solid #c4d2e3;
+}
+.guide-box h2 { margin-top: 0; }
+/* two guide-boxes side by side (Software page) */
+.gb-row { overflow: hidden; _zoom: 1; }
+.gb-left  { float: left;  width: 48.8%; }
+.gb-right { float: right; width: 48.8%; }
+.guide ol.steps { margin: 0 0 12px 26px; list-style: decimal; color: #0e5bb5; }
+.guide ol.steps li { padding: 2px 0; }
+.guide ol.steps li span { color: #333; }
+.guide code {
+    padding: 0 3px;
+    background: #eef2f7;
+    border: 1px solid #d4dde8;
+    color: #10305f;
+    font-family: Consolas, "Lucida Console", "Courier New", monospace;
+    font-size: 12px;
+}
+
+/* bulleted feature lists (projects, guides) */
+ul.features { margin: 0 0 12px 18px; list-style: square; color: #0e5bb5; }
+ul.features li { padding: 2px 0; }
+ul.features li span { color: #333; }
+
+/* tags */
+.tags { margin-bottom: 6px; }
+.tag {
+    display: -moz-inline-stack;
+    display: inline-block;
+    zoom: 1;
+    *display: inline;
+    margin: 0 4px 7px 0;
+    padding: 1px 10px;
+    background: #eef2f7;
+    border: 1px solid #c4d2e3;
+    color: #24497e;
+    font-size: 12px;
+    white-space: nowrap;
+}
+span.tag-soon { background: #fff3d6; border-color: #e0b04a; color: #8a5a00; font-weight: bold; }
+
+/* guides page: one card per guide, same white glossy card as the home page */
+.tiles { margin-bottom: 18px; }
+a.tile {
+    float: left;
+    display: inline;
+    position: relative;
+    width: 196px;
+    height: 190px;
+    margin-right: 9px;
+    background: url(../images/t2010-promo-v4.png) no-repeat 0 0;
+    _background-image: url(../images/t2010-promo-v4.gif);
+    color: #555;
+    text-decoration: none;
+}
+a.tile:hover { text-decoration: none; }
+a.tile .icon { position: absolute; left: 14px; top: 12px; }
+a.tile strong {
+    position: absolute;
+    left: 14px;
+    right: 12px;
+    top: 98px;
+    color: #1d3f6e;
+    font: 16px/20px "Segoe UI", Tahoma, Arial, sans-serif;
+}
+a.tile em {
+    position: absolute;
+    left: 14px;
+    right: 12px;
+    top: 122px;
+    font-size: 12px;
+    font-style: normal;
+    line-height: 1.35;
+}
+a.tile:hover strong { color: #0e5bb5; text-decoration: underline; }
+
+/* socials: white glossy cards with the traced logo, two per row */
+.social-grid { padding-top: 8px; }
+a.social-card {
+    float: left;
+    display: inline;
+    position: relative;
+    width: 435px;
+    height: 104px;
+    margin: 0 30px 20px 0;
+    background: url(../images/t2010-scard.png) no-repeat 0 0;
+    _background-image: url(../images/t2010-scard.gif);
+    color: #555;
+    text-decoration: none;
+}
+a.social-last { margin-right: 0; }
+a.social-card:hover { background-position: 0 -104px; text-decoration: none; }
+a.social-card .social-art {
+    position: absolute;
+    left: 22px;
+    top: 20px;
+    width: 60px;
+    height: 64px;
+    background: url(../images/social-logos-tint-v3.png) no-repeat 0 0;
+    _background-image: url(../images/social-logos-tint-v3.gif);
+}
+a.social-card span.sa-tiktok  { background-position: 0 0; }
+a.social-card span.sa-youtube { background-position: -60px 0; }
+a.social-card span.sa-twitter { background-position: -120px 0; }
+a.social-card span.sa-github  { background-position: -180px 0; }
+a.social-card strong {
+    display: block;
+    padding: 20px 12px 0 104px;
+    color: #1d3f6e;
+    font-size: 17px;
+    font-weight: normal;
+}
+a.social-card .handle { display: block; padding: 1px 12px 0 104px; color: #666; font-size: 12px; }
+a.social-card .go { display: block; padding: 8px 12px 0 104px; color: #0e5bb5; font-size: 11px; font-weight: bold; }
+
+/* projects page: one card per project */
+.project {
+    position: relative;
+    margin: 6px 0 18px;
+    padding: 18px 22px 12px 112px;
+    background: #f7f9fc;
+    border: 1px solid #c4d2e3;
+}
+.project-icon {
+    position: absolute;
+    left: 24px;
+    top: 18px;
+    width: 64px;
+    height: 88px;
+    background: url(../images/proj-icons-v11.png) no-repeat 0 0;
+    _background-image: url(../images/proj-icons-v11.gif);
+}
+.pi-xspec    { background-position: 0 0; }
+.pi-whatsapp { background-position: -64px 0; }
+.pi-xmusic   { background-position: -128px 0; }
+.pi-reboot   { background-position: -192px 0; }
+.pi-xpyfi    { background-position: -256px 0; }
+.pi-pcsx2    { background-position: -320px 0; }
+.project h2 { margin-top: 0; }
+.project .lead { margin-bottom: 8px; }
+.project-small { padding-top: 14px; padding-bottom: 8px; min-height: 70px; _height: 70px; }
+.project-small h2 { font-size: 16px; }
+.project-small p { font-size: 12px; }
+/* a project's icon inside a downloads table row */
+.dl-proj-icon {
+    display: block;
+    width: 64px;
+    height: 88px;
+    margin: -4px -8px -20px -6px;
+    background: url(../images/proj-icons-v11.png) no-repeat 0 0;
+    _background-image: url(../images/proj-icons-v11.gif);
+}
+
+/* guide section icons (60x64): hardware, software, security, drivers, themes */
+.gs-icon {
+    display: block;
+    width: 60px;
+    height: 64px;
+    background: url(../images/guide-icons-v3.png) no-repeat 0 0;
+    _background-image: url(../images/guide-icons-v3.gif);
+}
+.gs-hw    { background-position: 0 0; }
+.gs-sw    { background-position: -60px 0; }
+.gs-sec   { background-position: -120px 0; }
+.gs-drv   { background-position: -180px 0; }
+.gs-theme { background-position: -240px 0; }
+
+/* about page */
+.about-photo {
+    float: left;
+    display: inline;
+    width: 160px;
+    height: 214px;
+    margin: 6px 30px 0 0;
+    position: relative;
+    background: url(../images/avatar.png) no-repeat;
+    _background-image: url(../images/avatar.gif);
+}
+.about-photo-img { position: absolute; left: 8px; top: 8px; width: 144px; height: 144px; }
+.about-text { overflow: hidden; zoom: 1; }
+dl.facts dt { float: left; clear: left; width: 100px; color: #1d3f6e; font-weight: bold; }
+dl.facts dd { margin: 0 0 6px 110px; }
+ul.plain li { padding: 5px 0; border-bottom: 1px solid #dde5ef; }
+ul.plain li strong { color: #1d3f6e; }
+
+
+/* ---------- sitemap band (top line + soft gradient in the image) ---------- */
+#sitemap {
+    padding: 17px 20px 14px;
+    background: #e6ecf3 url(../images/t2010-sitemap-v2.png) repeat-x 0 0;
+    _background-image: url(../images/t2010-sitemap-v2.gif);
+}
+#sitemap .explore { float: left; width: 130px; color: #666; font-size: 11px; }
+#sitemap .explore strong { display: block; margin-bottom: 4px; color: #1d3f6e; font: 18px/22px "Segoe UI Light", "Segoe UI", Tahoma, Arial, sans-serif; }
+#sitemap .col { float: left; width: 140px; margin-left: 12px; }
+#sitemap .col li { padding: 1px 0; font-size: 11px; }
+#sitemap .col li a { color: #555; }
+#sitemap .col li.header a { color: #1d3f6e; font-size: 12px; font-weight: bold; }
+
+/* ---------- footer: the end of the sheet, fading into the page ------------
+   t2010-end-v3.png (1004x120) starts in the sitemap's bottom colour, stays
+   solid behind the footer text, then eases out to transparent, with the
+   side shadows fading by the same amount. IE6 can't show soft PNGs, so it
+   gets a short solid strip instead. */
+#footer {
+    position: relative;
+    height: 120px;
+    background: url(../images/t2010-end-v3.png) no-repeat 0 0;
+    _background: #e6ecf3;
+    _height: 70px;
+    color: #444;
+    font-size: 12px;
+}
+#footer .f-brand { position: absolute; left: 46px; top: 16px; color: #1d3f6e; text-decoration: none; }
+#footer .f-brand img { float: left; }
+#footer .f-brand span { float: left; margin: 4px 0 0 6px; font: 20px/24px "Segoe UI", Tahoma, Arial, sans-serif; }
+#footer .f-links { position: absolute; right: 46px; top: 22px; margin: 0; }
+#footer .f-links span { padding: 0 5px; color: #9aa8b8; }
