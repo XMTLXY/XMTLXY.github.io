@@ -1,0 +1,334 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width" />
+<title>XMTLXYweb &middot; Windows 7 in 2026+: Software</title>
+<link rel="stylesheet" type="text/css" href="css/style.css?v=2026-12-24c" />
+<!--[if !IE]><!-->
+<link rel="stylesheet" type="text/css" href="css/mobile.css?v=2026-12-24b" media="only screen and (max-device-width: 767px)" />
+<!--<![endif]-->
+<link rel="icon" type="image/png" href="images/favicon-xweb.png" />
+</head>
+<body>
+<div id="sheet">
+<div id="sheet-body">
+<div id="page">
+
+    <!-- ===== masthead ===== -->
+    <div id="mast">
+        <a class="brand" href="index.html" title="XMTLXYweb home">
+            <img src="images/logo-xweb.png" width="67" height="60" alt="" />
+            <span>XMTLXYweb</span>
+        </a>
+    </div>
+
+    <!-- ===== nav bar (drop-downs open on hover in IE7+; in IE6 the top links still work) ===== -->
+    <div id="nav">
+        <ul class="clearfix">
+            <li><a class="top" href="index.html">Home</a></li>
+            <li><a class="top has-menu" href="downloads.html">Downloads<em>&#9660;</em></a>
+                <ul>
+                    <li><a href="iso-windows.html">Windows ISO files</a></li>
+                    <li><a href="iso-office.html">Office ISO files</a></li>
+                    <li><a href="downloads.html#software">Software</a></li>
+                    <li class="more"><a href="downloads.html">All downloads</a></li>
+                </ul>
+            </li>
+            <li><a class="top has-menu" href="projects.html">Projects<em>&#9660;</em></a>
+                <ul>
+                    <li><a href="projects.html">xSpec32</a></li>
+                    <li><a href="projects.html">Wave7</a></li>
+                    <li><a href="projects.html">WhatsApp for Windows 7</a></li>
+                    <li><a href="projects.html">PCSX2 for Windows 7</a></li>
+                    <li><a href="projects.html">Reboot Launcher for Legacy Windows</a></li>
+                </ul>
+            </li>
+            <li><a class="top has-menu current" href="guides.html">Guides<em>&#9660;</em></a>
+                <ul>
+                    <li><a href="guide-windows-7-in-2026.html">Windows 7 in 2026+</a></li>
+                    <li><a href="guide-windows-7-in-2026-hardware.html">Hardware Requirements</a></li>
+                    <li><a href="guide-windows-7-in-2026-software.html">Software</a></li>
+                    <li class="sub"><a href="game-fixes.html">Game Fixes</a></li>
+                    <li><a href="guide-windows-7-in-2026-security.html">Staying Secure</a></li>
+                    <li><a href="guide-windows-7-in-2026-wallpapers-themes.html">Wallpapers &amp; Themes</a></li>
+                </ul>
+            </li>
+            <li><a class="top" href="about.html">About</a></li>
+        </ul>
+    </div>
+    <div id="frame">
+
+    <div id="content">
+
+        <div class="panel">
+            <div class="panel-top"></div>
+            <div class="panel-body"><div class="panel-gloss guide clearfix">
+                <h1>Software &mdash; What Still Works</h1>
+                <p class="lead">Windows 7 in 2026+ &mdash; everything here is what I've tested or found.</p>
+
+                <table class="gb-table" cellspacing="0"><tr>
+                    <td class="guide-box">
+                        <h2>Install these first</h2>
+                        <p>If an app won't install or open, one of these is often what's missing:</p>
+                        <ul class="features">
+                            <li><span><strong>Windows updates:</strong> Service Pack 1, then <code>KB4490628</code> and <code>KB4474419</code> (SHA-2 support) and <code>KB2670838</code>. Fully updating with <a href="https://legacyupdate.net/" target="_blank">Legacy Update</a> should get you these.</span></li>
+                            <li><span><strong>.NET Framework:</strong> <a href="https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48" target="_blank">4.8</a>, the last version for Windows 7.</span></li>
+                            <li><span><strong>Visual C++ 2015&ndash;2022:</strong> 14.44 &mdash; <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe" target="_blank">64-bit</a> and <a href="https://aka.ms/vs/17/release/vc_redist.x86.exe" target="_blank">32-bit</a>. On 64-bit Windows, install both.</span></li>
+                            <li><span><strong>WebView2 Runtime:</strong> <a href="https://archive.org/details/microsoft-edge-web-view-2-runtime-installer-v109.0.1518.78" target="_blank">109</a>, only if an app asks for it.</span></li>
+                        </ul>
+                    </td>
+                    <td class="gb-gap"></td>
+                    <td class="guide-box" id="vxkex">
+                        <h2>VxKex</h2>
+                        <p>Lets some Windows 8, 8.1 and 10 apps run on Windows 7:</p>
+                        <ol class="steps">
+                            <li><span>Download the <strong>Release</strong> installer from <a href="https://github.com/i486/VxKex/releases" target="_blank">GitHub</a> and install it.</span></li>
+                            <li><span>Right-click the program's <code>.exe</code> &rarr; Properties &rarr; <strong>VxKex</strong> tab.</span></li>
+                            <li><span>Tick &ldquo;Enable VxKex for this program&rdquo;, press OK and start it.</span></li>
+                        </ol>
+                        <ul class="features">
+                            <li><span><strong>Child processes:</strong> anything the program starts also uses VxKex. If that breaks something, tick &ldquo;Disable VxKex for child processes&rdquo;.</span></li>
+                            <li><span><strong>Says it needs a newer Windows?</strong> Try &ldquo;Report a different version of Windows&rdquo;.</span></li>
+                        </ul>
+                    </td>
+                </tr></table>
+
+                <table class="gb-table" cellspacing="0"><tr>
+                    <td class="guide-box">
+                        <h2>Browsers</h2>
+                        <ul class="features">
+                            <li><span><strong>Chrome:</strong> no longer supported &mdash; use the community backport <a href="https://github.com/win32ss/supermium" target="_blank">Supermium</a> instead.</span></li>
+                            <li><span><strong>Firefox:</strong> <a href="https://www.mozilla.org/firefox/all/#product-desktop-esr" target="_blank">Firefox ESR 115</a> gets security updates until 2027.</span></li>
+                            <li><span><strong>Newer Firefox:</strong> <a href="https://github.com/e3kskoy7wqk/Firefox-for-windows-7-REWORK" target="_blank">Firefox for Windows 7 REWORK</a> patches newer releases (up to Firefox 140) for Windows 7, 8 and 8.1.</span></li>
+                            <li><span><strong>Others:</strong> <a href="https://www.palemoon.org/" target="_blank">Pale Moon</a> and <a href="https://www.mypal-browser.org/" target="_blank">MyPal</a> &mdash; MyPal is the better pick on very weak/old hardware.</span></li>
+                            <li><span><strong>Avoid:</strong> r3df0x &mdash; not recommended here due to allegations made against its developer.</span></li>
+                        </ul>
+                    </td>
+                    <td class="gb-gap"></td>
+                    <td class="guide-box">
+                        <h2>Office</h2>
+                        <ul class="features">
+                            <li><span><strong>Office 2016</strong> is the last version that officially supports Windows 7, so any version from 2016 back will work (2019 and newer need Windows 10).</span></li>
+                            <li><span><strong>My pick:</strong> Office 2010 &mdash; it fits Windows 7's look best. I get mine from <a href="https://files.rg-adguard.net/" target="_blank">rg-adguard.net</a>, or see XMTLXYweb's <a href="iso-office.html">Office ISO list</a> / <a href="iso-office-2010.html">Office 2010 ISO</a> page.</span></li>
+                            <li><span><strong>Free alternative:</strong> LibreOffice 25.2.7, from the last series that supports Windows 7 &mdash; <a href="https://downloadarchive.documentfoundation.org/libreoffice/old/25.2.7.2/win/x86_64/LibreOffice_25.2.7.2_Win_x86-64.msi" target="_blank">64-bit</a> or <a href="https://downloadarchive.documentfoundation.org/libreoffice/old/25.2.7.2/win/x86/LibreOffice_25.2.7.2_Win_x86.msi" target="_blank">32-bit</a>.</span></li>
+                        </ul>
+                        <p class="buttons">
+                            <a class="btn btn-blue" href="iso-office.html"><span>Office downloads &raquo;</span></a>
+                        </p>
+                    </td>
+                </tr></table>
+
+                <div class="guide-box">
+                    <h2>Email</h2>
+                    <ul class="features">
+                        <li><span><strong>Outlook 2010:</strong> works with Gmail and iCloud &mdash; see the steps below.</span></li>
+                        <li><span><strong>Windows Live Mail:</strong> works with Gmail, and will likely work with iCloud too, using the same settings.</span></li>
+                        <li><span><strong>Other apps:</strong> Outlook 2013 or 2016, or Thunderbird 115.18 (<a href="https://archive.mozilla.org/pub/thunderbird/releases/115.18.0/win64/en-GB/Thunderbird%20Setup%20115.18.0.exe" target="_blank">64-bit</a> or <a href="https://archive.mozilla.org/pub/thunderbird/releases/115.18.0/win32/en-GB/Thunderbird%20Setup%20115.18.0.exe" target="_blank">32-bit</a>). That's the last Thunderbird for Windows 7, and it no longer gets security updates.</span></li>
+                    </ul>
+                    <h3>Gmail or iCloud in Outlook 2010</h3>
+                    <p>Outlook 2010 can't show the newer Google and Apple logins, so you need an app password instead of your normal one.</p>
+                    <ol class="steps">
+                        <li><span>Make an app password, name it something like &ldquo;Outlook 2010&rdquo;, and copy it. It's only shown once.</span>
+                            <ul class="features" style="margin: 2px 0 0 18px; list-style: circle;">
+                                <li><span><strong>Gmail:</strong> turn on 2-Step Verification for your Google Account, then go to <a href="https://myaccount.google.com/apppasswords" target="_blank">App passwords</a>.</span></li>
+                                <li><span><strong>iCloud:</strong> sign in at <a href="https://account.apple.com/" target="_blank">account.apple.com</a>, then go to <strong>Sign-In and Security</strong> &rarr; <strong>App-Specific Passwords</strong>.</span></li>
+                            </ul>
+                        </li>
+                        <li><span>In Outlook, go to <strong>File</strong> &rarr; <strong>Info</strong> &rarr; <strong>Add Account</strong>, pick <strong>Manually configure server settings</strong>, then <strong>Internet E-mail</strong>.</span></li>
+                        <li><span>Fill in your name and email address, then these:</span>
+                            <ul class="features" style="margin: 2px 0 0 18px; list-style: circle;">
+                                <li><span><strong>Account Type:</strong> IMAP</span></li>
+                                <li><span><strong>Incoming mail server:</strong> <code>imap.gmail.com</code> for Gmail, <code>imap.mail.me.com</code> for iCloud</span></li>
+                                <li><span><strong>Outgoing mail server (SMTP):</strong> <code>smtp.gmail.com</code> for Gmail, <code>smtp.mail.me.com</code> for iCloud</span></li>
+                                <li><span><strong>User Name:</strong> your full email address</span></li>
+                                <li><span><strong>Password:</strong> the app password from step 1</span></li>
+                            </ul>
+                        </li>
+                        <li><span>Before clicking Next, open <strong>More Settings</strong>. On the <strong>Outgoing Server</strong> tab, tick &ldquo;My outgoing server (SMTP) requires authentication&rdquo; and leave &ldquo;Use same settings as my incoming mail server&rdquo; selected.</span></li>
+                        <li><span>On the <strong>Advanced</strong> tab, set these, then press OK and Next:</span>
+                            <ul class="features" style="margin: 2px 0 0 18px; list-style: circle;">
+                                <li><span><strong>Incoming server (IMAP):</strong> 993, encryption SSL</span></li>
+                                <li><span><strong>Outgoing server (SMTP):</strong> 587, encryption TLS. If that fails, try Auto, or 465 with SSL for Gmail.</span></li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <table class="gb-table" cellspacing="0"><tr>
+                    <td class="guide-box">
+                        <h2>Apps &amp; Tools</h2>
+                        <ul class="features">
+                            <li><span><strong>Wave7:</strong> my <a href="https://github.com/XMTLXY/Wave7" target="_blank">Apple Music and Spotify player</a> (<a href="projects.html">more info</a>). Needs <a href="https://github.com/i486/VxKex" target="_blank">VxKex</a> on Windows 7.</span></li>
+                            <li><span><strong>7-Zip:</strong> the current version still supports Windows 7 &mdash; get it from <a href="https://www.7-zip.org/" target="_blank">7-zip.org</a>.</span></li>
+                            <li><span><strong>Free Download Manager:</strong> 6.24, for downloads and torrents &mdash; <a href="https://files2.freedownloadmanager.org/fdm6_qt5/fdm_x64_setup.exe" target="_blank">64-bit</a> or <a href="https://files2.freedownloadmanager.org/fdm6_qt5/fdm_x86_setup.exe" target="_blank">32-bit</a>.</span></li>
+                            <li><span><strong>Paint.NET:</strong> <a href="https://archive.org/download/paintdotnet_v4_3_12" target="_blank">v4.3.12</a> (Internet Archive).</span></li>
+                            <li><span><strong>VLC:</strong> the current version (3.0) still supports Windows 7 &mdash; get it from <a href="https://www.videolan.org/vlc/download-windows.html" target="_blank">VideoLAN</a>.</span></li>
+                            <li><span><strong>GIMP:</strong> 2.10.38 &mdash; get <code>gimp-2.10.38-setup-1.exe</code> from <a href="https://download.gimp.org/gimp/v2.10/windows/" target="_blank">gimp.org</a>.</span></li>
+                            <li><span><strong>Adobe:</strong> the last versions for Windows 7 are 2020 for Photoshop, Illustrator and InDesign, and 2018 for Premiere Pro and After Effects. I just use CS6.</span></li>
+                            <li><span><strong>PDFs:</strong> you don't need a PDF reader &mdash; Supermium and Firefox both open them.</span></li>
+                            <li><span><strong>OBS Studio:</strong> 27.2.4 &mdash; from the <a href="https://obsproject.com/" target="_blank">official OBS site</a>. Steam also has older versions.</span></li>
+                            <li><span><strong>Rufus:</strong> <a href="https://github.com/pbatard/rufus/releases/tag/v3.22" target="_blank">3.22</a>.</span></li>
+                            <li><span><strong>VMware Workstation:</strong> 15.5.7 &mdash; its drivers are SHA-2 signed, which Windows 7 doesn't support by default, so it needs a workaround to fully work. <strong>Note:</strong> if you have <a href="https://github.com/i486/VxKex" target="_blank">VxKex</a>, turn off &ldquo;Allow VxKex to be enabled for MSI installers&rdquo; in its settings while you install VMware, then turn it back on.</span></li>
+                            <li><span><strong>Corsair iCUE:</strong> <a href="https://downloads.corsair.com/Files/CUE/iCUESetup_3.38.61_release.msi" target="_blank">iCUE 3.x</a> for ARGB and Corsair devices &mdash; later versions drop Windows 7.</span></li>
+                        </ul>
+                    </td>
+                    <td class="gb-gap"></td>
+                    <td class="guide-box">
+                        <h2>Social Media</h2>
+                        <ul class="features">
+                            <li><span><strong>Discord:</strong> the official app no longer supports Windows 7. Use one of these instead:</span>
+                                <ul class="features" style="margin: 2px 0 0 18px; list-style: circle;">
+                                    <li><span><strong>Equibop</strong> or <strong>Legcord</strong>, both from <a href="https://w7revived.chefkiss.dev/Chat/Discord/" target="_blank">W7Revived</a>.</span></li>
+                                    <li><span><strong><a href="https://skymu.app/" target="_blank">Skymu</a>:</strong> looks like classic Skype, and works with Discord through a plugin.</span></li>
+                                    <li><span><strong><a href="https://iprogramincpp.com/discordmessenger/" target="_blank">Discord Messenger</a>:</strong> a small Discord client (beta) that also runs on much older Windows.</span></li>
+                                    <li><span><strong>Your browser</strong>, if voice chat gives you trouble in the apps.</span></li>
+                                </ul>
+                                <span>Unofficial Discord apps are against Discord's rules, so there's a small risk to your account.</span>
+                            </li>
+                            <li><span><strong>Telegram:</strong> still works natively for now &mdash; this may change in the future.</span></li>
+                            <li><span><strong>WhatsApp:</strong> use my <a href="https://github.com/XMTLXY/WhatsApp-for-Windows-7" target="_blank">WhatsApp for Windows 7</a> app (<a href="projects.html">more info</a>), or WhatsApp Web in your browser.</span></li>
+                            <li><span><strong>Snapchat:</strong> doesn't work natively &mdash; use it in your browser.</span></li>
+                        </ul>
+                    </td>
+                </tr></table>
+
+                <div class="guide-box">
+                    <h2>Games</h2>
+                    <p>These all work on Windows 7. Unpatched means no patch is needed; patched means it needs a fix first.</p>
+                    <ul class="features">
+                        <li><span><strong>Steam</strong> <em class="patched">(patched)</em></span></li>
+                        <li><span><strong>Classic Valve games</strong> <em class="unpatched">(unpatched)</em></span></li>
+                        <li><span><strong>CS2</strong> <em class="patched">(patched)</em></span></li>
+                        <li><span><strong>Minecraft</strong> <em class="unpatched">(unpatched)</em></span></li>
+                        <li><span><strong>Roblox</strong> <em class="patched">(patched)</em></span></li>
+                        <li><span><strong>EA games</strong> <em class="patched">(patched)</em></span></li>
+                        <li><span><strong>GTA IV &amp; Rockstar games</strong> <em class="patched">(patched)</em></span></li>
+                        <li><span><strong>Paradox games</strong></span>
+                            <ul class="features" style="margin: 2px 0 0 18px; list-style: circle;">
+                                <li><span><strong>Hearts of Iron IV (HOI4)</strong> <em class="patched">(patched)</em></span></li>
+                                <li><span><strong>Cities: Skylines</strong> <em class="unpatched">(unpatched)</em></span></li>
+                            </ul>
+                        </li>
+                        <li><span><strong>Drunken Goddess Reflux</strong> <em class="patched">(patched)</em></span></li>
+                        <li><span><strong>Escape the Backrooms</strong> <em class="patched">(patched)</em></span></li>
+                    </ul>
+                    <p class="buttons">
+                        <a class="btn btn-blue" href="game-fixes.html"><span>Full game fixes &raquo;</span></a>
+                    </p>
+                </div>
+
+                <div class="guide-box">
+                    <h2>Emulators</h2>
+                    <p>Windows 7 ports, all from <a href="https://github.com/0205060/abc/releases" target="_blank">this GitHub releases page</a> unless it says otherwise. Get the <code>win64</code> file for 64-bit Windows 7 or <code>win32</code> for 32-bit.</p>
+                    <ul class="features">
+                        <li><span><strong>PlayStation 1:</strong> DuckStation (64-bit only).</span></li>
+                        <li><span><strong>PlayStation 2:</strong> my <a href="https://github.com/XMTLXY/PCSX2-for-Windows-7" target="_blank">PCSX2 for Windows 7</a> (64-bit only).</span></li>
+                        <li><span><strong>PlayStation 3:</strong> RPCS3 (64-bit only).</span></li>
+                        <li><span><strong>PSP:</strong> PPSSPP.</span></li>
+                        <li><span><strong>GameCube &amp; Wii:</strong> Dolphin (64-bit only).</span></li>
+                        <li><span><strong>Nintendo 64:</strong> Project64, or RMG (64-bit only).</span></li>
+                        <li><span><strong>Nintendo DS:</strong> melonDS or DeSmuME.</span></li>
+                        <li><span><strong>Nintendo 3DS:</strong> Azahar (64-bit only).</span></li>
+                        <li><span><strong>SNES:</strong> Snes9x.</span></li>
+                        <li><span><strong>Several systems in one:</strong> MesenCE (NES, SNES, Game Boy and more), Mednafen and MESSUI (based on MAME).</span></li>
+                    </ul>
+                </div>
+
+                <table class="gb-table" cellspacing="0"><tr>
+                    <td class="guide-box">
+                        <h2>Visual Studio Code</h2>
+                        <ul class="features">
+                            <li><span><strong>Latest version:</strong> download the standard installer, enable it with <a href="https://github.com/i486/VxKex" target="_blank">VxKex</a>, then install it.</span></li>
+                            <li><span><strong>Without VxKex:</strong> <a href="https://code.visualstudio.com/updates/v1_70" target="_blank">1.70</a> is the last version that supports Windows 7. It's too old for the Claude Code extension.</span></li>
+                        </ul>
+                    </td>
+                    <td class="gb-gap"></td>
+                    <td class="guide-box">
+                        <h2>Git &amp; GitHub</h2>
+                        <ul class="features">
+                            <li><span><strong>Download:</strong> Windows 7 builds of all of these are on <a href="https://w7revived.chefkiss.dev/Programming/Git/" target="_blank">W7Revived</a>.</span></li>
+                            <li><span><strong>GitHub Desktop:</strong> 3.4.17 (64-bit).</span></li>
+                            <li><span><strong>Git:</strong> 2.48.1. The last official version for Windows 7 is <a href="https://github.com/git-for-windows/git/releases/tag/v2.46.2.windows.1" target="_blank">2.46.2</a>.</span></li>
+                            <li><span><strong>GitHub CLI:</strong> 2.81.0 (64-bit).</span></li>
+                            <li><span><strong>Git LFS:</strong> 3.6.1.</span></li>
+                        </ul>
+                    </td>
+                </tr></table>
+
+                <div class="guide-box">
+                    <h2>Claude &amp; Claude Code</h2>
+                    <ul class="features">
+                        <li><span>Neither runs natively &mdash; the desktop app won't work, but Claude Code does with <a href="https://github.com/i486/VxKex" target="_blank">VxKex</a>.</span></li>
+                        <li><span><strong>Claude:</strong> use it in your browser.</span></li>
+                        <li><span><strong>Claude Code:</strong> use the Terminal (CLI) version or the VS Code extension (needs VS Code 1.94.0 or higher).</span></li>
+                    </ul>
+                    <p><strong>Claude Code setup</strong> &mdash; it used to work without these, but <code>claude.exe</code> now needs them:</p>
+                    <ol class="steps">
+                        <li><span>Open <code>claude.exe</code> in <a href="https://ntcore.com/explorer-suite/" target="_blank">CFF Explorer</a> and go to <strong>Import Directory</strong> &rarr; <strong>kernel32.dll</strong>.</span></li>
+                        <li><span>Rename <code>GetAppContainerNamedObjectPath</code> to <code>GetLastError</code>, then save the file.</span></li>
+                        <li><span>Right-click <code>claude.exe</code> &rarr; Properties &rarr; <strong>VxKex</strong> tab, and enable VxKex.</span></li>
+                        <li><span>On the same tab, tick the option to disable VxKex for child processes.</span></li>
+                    </ol>
+                    <p>If an update replaces <code>claude.exe</code>, do steps 1 and 2 again.</p>
+                </div>
+                <p class="buttons">
+                    <a class="btn btn-blue" href="guide-windows-7-in-2026.html"><span>&laquo; Back to Windows 7 in 2026+</span></a>
+                </p>
+
+            </div></div>
+            <div class="panel-bottom"></div>
+        </div>
+
+    </div>
+
+    <!-- ===== sitemap band ===== -->
+    <div id="sitemap" class="clearfix">
+        <div class="explore"><strong>explore:</strong>Everything on XMTLXYweb, in one place.</div>
+        <div class="col"><ul>
+            <li class="header"><a href="downloads.html">Downloads</a></li>
+            <li><a href="iso-windows.html">Windows ISO files</a></li>
+            <li><a href="iso-office.html">Office ISO files</a></li>
+            <li><a href="downloads.html#software">Software</a></li>
+        </ul></div>
+        <div class="col"><ul>
+            <li class="header"><a href="projects.html">Projects</a></li>
+            <li><a href="projects.html">xSpec32</a></li>
+            <li><a href="projects.html">Wave7</a></li>
+            <li><a href="projects.html">WhatsApp for Windows 7</a></li>
+            <li><a href="projects.html">PCSX2 for Windows 7</a></li>
+            <li><a href="projects.html">Reboot Launcher</a></li>
+        </ul></div>
+        <div class="col"><ul>
+            <li class="header"><a href="guide-windows-7-in-2026.html">Windows 7 in 2026+</a></li>
+            <li><a href="guide-windows-7-in-2026-hardware.html">Hardware</a></li>
+            <li><a href="guide-windows-7-in-2026-software.html">Software</a></li>
+            <li class="sub"><a href="game-fixes.html">Game Fixes</a></li>
+            <li><a href="guide-windows-7-in-2026-security.html">Staying Secure</a></li>
+            <li><a href="guide-windows-7-in-2026-wallpapers-themes.html">Wallpapers &amp; Themes</a></li>
+        </ul></div>
+        <div class="col"><ul>
+            <li class="header"><a href="about.html">About &amp; Socials</a></li>
+            <li><a href="about.html">About XMTLXY</a></li>
+            <li><a href="https://www.tiktok.com/@nt6.1" target="_blank">TikTok</a></li>
+            <li><a href="https://www.youtube.com/@xmtlxy" target="_blank">YouTube</a></li>
+            <li><a href="https://x.com/xmtlxy" target="_blank">Twitter / X</a></li>
+            <li><a href="https://github.com/xmtlxy" target="_blank">GitHub</a></li>
+            <li><a href="https://discord.gg/6FQtHUmU57" target="_blank">Discord</a></li>
+        </ul></div>
+    </div>
+    </div><!-- /frame -->
+
+</div><!-- /page -->
+</div><!-- /sheet-body -->
+
+<!-- ===== footer: the end of the sheet, which fades out into the page ===== -->
+<div id="footer">
+    <a class="f-brand" href="index.html"><img src="images/logo-xweb.png" width="34" height="30" alt="" /><span>XMTLXYweb</span></a>
+    <p class="f-links">&copy; 2026 XMTLXYweb by XMTLXY<span>&middot;</span>Made with Claude Code</p>
+</div>
+</div><!-- /sheet -->
+</body>
+</html>

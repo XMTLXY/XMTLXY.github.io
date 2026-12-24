@@ -1,0 +1,246 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width" />
+<title>XMTLXYweb &middot; Projects</title>
+<link rel="stylesheet" type="text/css" href="css/style.css?v=2026-12-24c" />
+<!--[if !IE]><!-->
+<link rel="stylesheet" type="text/css" href="css/mobile.css?v=2026-12-24b" media="only screen and (max-device-width: 767px)" />
+<!--<![endif]-->
+<link rel="icon" type="image/png" href="images/favicon-xweb.png" />
+</head>
+<body>
+<div id="sheet">
+<div id="sheet-body">
+<div id="page">
+
+    <!-- ===== masthead ===== -->
+    <div id="mast">
+        <a class="brand" href="index.html" title="XMTLXYweb home">
+            <img src="images/logo-xweb.png" width="67" height="60" alt="" />
+            <span>XMTLXYweb</span>
+        </a>
+    </div>
+
+    <!-- ===== nav bar (drop-downs open on hover in IE7+; in IE6 the top links still work) ===== -->
+    <div id="nav">
+        <ul class="clearfix">
+            <li><a class="top" href="index.html">Home</a></li>
+            <li><a class="top has-menu" href="downloads.html">Downloads<em>&#9660;</em></a>
+                <ul>
+                    <li><a href="iso-windows.html">Windows ISO files</a></li>
+                    <li><a href="iso-office.html">Office ISO files</a></li>
+                    <li><a href="downloads.html#software">Software</a></li>
+                    <li class="more"><a href="downloads.html">All downloads</a></li>
+                </ul>
+            </li>
+            <li><a class="top has-menu current" href="projects.html">Projects<em>&#9660;</em></a>
+                <ul>
+                    <li><a href="projects.html">xSpec32</a></li>
+                    <li><a href="projects.html">Wave7</a></li>
+                    <li><a href="projects.html">WhatsApp for Windows 7</a></li>
+                    <li><a href="projects.html">PCSX2 for Windows 7</a></li>
+                    <li><a href="projects.html">Reboot Launcher for Legacy Windows</a></li>
+                </ul>
+            </li>
+            <li><a class="top has-menu" href="guides.html">Guides<em>&#9660;</em></a>
+                <ul>
+                    <li><a href="guide-windows-7-in-2026.html">Windows 7 in 2026+</a></li>
+                    <li><a href="guide-windows-7-in-2026-hardware.html">Hardware Requirements</a></li>
+                    <li><a href="guide-windows-7-in-2026-software.html">Software</a></li>
+                    <li class="sub"><a href="game-fixes.html">Game Fixes</a></li>
+                    <li><a href="guide-windows-7-in-2026-security.html">Staying Secure</a></li>
+                    <li><a href="guide-windows-7-in-2026-wallpapers-themes.html">Wallpapers &amp; Themes</a></li>
+                </ul>
+            </li>
+            <li><a class="top" href="about.html">About</a></li>
+        </ul>
+    </div>
+    <div id="frame">
+
+    <div id="content">
+
+        <div class="panel">
+            <div class="panel-top"></div>
+            <div class="panel-body"><div class="panel-gloss clearfix">
+
+                <h1>Projects</h1>
+                <p class="lead">Things I've built with Claude.</p>
+
+                <!--
+                    HOW TO ADD A PROJECT
+                    Copy one <div class="project"> ... </div> block. Its icon is a 64x88
+                    cell in images/proj-icons-v3.png (add one in tools/make-images.ps1,
+                    $projIcons list, then a .pi-* class in style.css that picks it with
+                    background-position: the first is "0 0", the second "-64px 0", and so on).
+                    A not-yet-released project gets a "Coming soon" tag and no buttons.
+                    Smaller projects go under "Other projects" with class="project project-small".
+                -->
+
+                <!-- ===== xSpec32 (was called Specsy) ===== -->
+                <div class="project">
+                    <span class="project-icon pi-xspec"></span>
+                    <h2>xSpec32</h2>
+                    <p class="lead">Portable system info, device inventory and software list tool for Windows XP&ndash;11.</p>
+                    <p>xSpec32 scans a PC's hardware, Windows details and software, then saves each
+                    machine to an organised device list. Keep a copy on a USB stick and build up an
+                    inventory of every computer you check.</p>
+                    <ul class="features">
+                        <li><span><strong>About:</strong> a summary of Windows, the hardware and Windows Experience Index scores.</span></li>
+                        <li><span><strong>Scan This PC:</strong> a full hardware and software spec list, including laptop battery health, with optional nicknames and .txt export.</span></li>
+                        <li><span><strong>Software:</strong> per-device program lists with download links, SHA-256 checks and ordered silent installs.</span></li>
+                        <li><span><strong>Drivers (experimental):</strong> a Device Manager-style view that flags problem devices.</span></li>
+                        <li><span><strong>Saved Devices:</strong> browse and manage saved specs, software lists and notes.</span></li>
+                    </ul>
+                    <p class="tags">
+                        <span class="tag">Windows XP &ndash; 11</span>
+                        <span class="tag">Portable</span>
+                        <span class="tag">No install or admin</span>
+                        <span class="tag">Runs from USB</span>
+                        <span class="tag">MIT License</span>
+                        <span class="tag">Vibecoded with Claude</span>
+                    </p>
+                    <p class="buttons">
+                        <a class="btn" href="https://github.com/XMTLXY/xSpec32/releases/latest" target="_blank"><span>Download latest</span></a>
+                        <a class="btn btn-blue" href="https://github.com/XMTLXY/xSpec32" target="_blank"><span>View on GitHub</span></a>
+                    </p>
+                </div>
+
+                <!-- ===== Wave7 (formerly xMusic32) ===== -->
+                <div class="project">
+                    <span class="project-icon pi-xmusic"></span>
+                    <h2>Wave7</h2>
+                    <p class="lead">Apple Music and Spotify on the desktop for Windows 7 SP1 and later, in the style of Windows Media Player 12.</p>
+                    <p>An unofficial player that runs the official Apple Music or Spotify web player behind a
+                    Windows Media Player 12-style window. It plays your own library with your own
+                    subscription &mdash; it doesn't download songs or remove DRM.</p>
+                    <ul class="features">
+                        <li><span><strong>WMP 12 look:</strong> Library (Artist, Album, Genre, Playlists, Recently Added), album-grouped song list and a Now Playing mode.</span></li>
+                        <li><span><strong>Apple Music or Spotify:</strong> choose on first start, switch later from Stream.</span></li>
+                        <li><span><strong>Playback:</strong> shuffle, repeat, an Up Next queue, and media keys that work in the background.</span></li>
+                        <li><span><strong>Tray playback:</strong> closing the window keeps the music playing.</span></li>
+                        <li><span><strong>Private:</strong> no telemetry and no project servers; your data stays in <code>%APPDATA%\Wave7</code>.</span></li>
+                    </ul>
+                    <p class="tags">
+                        <span class="tag">Windows 7 SP1 &ndash; 11</span>
+                        <span class="tag">64-bit</span>
+                        <span class="tag">Installer or portable</span>
+                        <span class="tag">Electron 22</span>
+                        <span class="tag">MIT License</span>
+                    </p>
+                    <p class="warn-note">&#9888; Needs an Apple Music subscription or Spotify Premium, and a one-time DRM Setup (a free castLabs account). On Windows 7 it also needs VxKex. The files aren't code-signed, so SmartScreen may warn &mdash; see the README.</p>
+                    <p class="buttons">
+                        <a class="btn" href="https://github.com/XMTLXY/Wave7/releases/latest" target="_blank"><span>Download latest</span></a>
+                        <a class="btn btn-blue" href="https://github.com/XMTLXY/Wave7" target="_blank"><span>View on GitHub</span></a>
+                    </p>
+                </div>
+
+                <!-- ===== WhatsApp for Windows 7 ===== -->
+                <div class="project">
+                    <span class="project-icon pi-whatsapp"></span>
+                    <h2>WhatsApp for Windows 7</h2>
+                    <p class="lead">Unofficial WhatsApp desktop app for Windows 7 SP1 and later.</p>
+                    <p>Wraps WhatsApp Web in its own window using Electron 22, the last version
+                    that still runs on Windows 7, and adds the desktop features Windows 7 is missing.</p>
+                    <ul class="features">
+                        <li><span><strong>Popup notifications:</strong> its own pop-ups above the taskbar that open the chat, since Windows 7 has no notification centre.</span></li>
+                        <li><span><strong>Do Not Disturb:</strong> manual timers or a daily schedule, with no pop-ups or sounds while it's on.</span></li>
+                        <li><span><strong>Unread count:</strong> on the tray icon and the taskbar button.</span></li>
+                        <li><span><strong>Sounds and start-up:</strong> Windows sounds or WhatsApp's own tone, and an option to start with Windows.</span></li>
+                    </ul>
+                    <p class="tags">
+                        <span class="tag">Windows 7 SP1 &ndash; 11</span>
+                        <span class="tag">32 &amp; 64-bit</span>
+                        <span class="tag">Installer or portable</span>
+                        <span class="tag">Electron 22</span>
+                    </p>
+                    <p class="buttons">
+                        <a class="btn" href="https://github.com/XMTLXY/WhatsApp-for-Windows-7/releases/latest" target="_blank"><span>Download latest</span></a>
+                        <a class="btn btn-blue" href="https://github.com/XMTLXY/WhatsApp-for-Windows-7" target="_blank"><span>View on GitHub</span></a>
+                    </p>
+                </div>
+
+                <h2 class="dl-section">Games</h2>
+
+                <p style="margin:0 0 16px 0"><a href="game-fixes.html">Game Fixes for Windows 7</a> &mdash; patches and workarounds for specific games.</p>
+
+                <!-- ===== PCSX2 for Windows 7 ===== -->
+                <div class="project project-small">
+                    <span class="project-icon pi-pcsx2"></span>
+                    <h2>PCSX2 for Windows 7</h2>
+                    <p>An unofficial fork of PCSX2 v2.9.241 patched to run natively on Windows 7 SP1 x64 without VxKex.
+                    Supports Vulkan, DX11, DX12 (needs WDDM2Win7) and OpenGL renderers.</p>
+                    <p class="buttons">
+                        <a class="btn" href="https://github.com/XMTLXY/PCSX2-for-Windows-7/releases/latest" target="_blank"><span>Download latest</span></a>
+                        <a class="btn btn-blue" href="https://github.com/XMTLXY/PCSX2-for-Windows-7" target="_blank"><span>View on GitHub</span></a>
+                    </p>
+                </div>
+
+                <!-- ===== Reboot Launcher for Legacy Windows ===== -->
+                <div class="project project-small">
+                    <span class="project-icon pi-reboot"></span>
+                    <h2>Reboot Launcher for Legacy Windows</h2>
+                    <p>An unofficial fork of Auties00's Reboot Launcher (GUI and CLI) that runs on
+                    Windows 7 and Vista 64-bit without VxKex.</p>
+                    <p class="buttons">
+                        <a class="btn btn-blue" href="https://github.com/XMTLXY/Reboot-Launcher-for-Legacy-Windows" target="_blank"><span>View on GitHub</span></a>
+                    </p>
+                </div>
+
+            </div></div>
+            <div class="panel-bottom"></div>
+        </div>
+
+    </div>
+
+    <!-- ===== sitemap band ===== -->
+    <div id="sitemap" class="clearfix">
+        <div class="explore"><strong>explore:</strong>Everything on XMTLXYweb, in one place.</div>
+        <div class="col"><ul>
+            <li class="header"><a href="downloads.html">Downloads</a></li>
+            <li><a href="iso-windows.html">Windows ISO files</a></li>
+            <li><a href="iso-office.html">Office ISO files</a></li>
+            <li><a href="downloads.html#software">Software</a></li>
+        </ul></div>
+        <div class="col"><ul>
+            <li class="header"><a href="projects.html">Projects</a></li>
+            <li><a href="projects.html">xSpec32</a></li>
+            <li><a href="projects.html">Wave7</a></li>
+            <li><a href="projects.html">WhatsApp for Windows 7</a></li>
+            <li><a href="projects.html">PCSX2 for Windows 7</a></li>
+            <li><a href="projects.html">Reboot Launcher</a></li>
+        </ul></div>
+        <div class="col"><ul>
+            <li class="header"><a href="guide-windows-7-in-2026.html">Windows 7 in 2026+</a></li>
+            <li><a href="guide-windows-7-in-2026-hardware.html">Hardware</a></li>
+            <li><a href="guide-windows-7-in-2026-software.html">Software</a></li>
+            <li class="sub"><a href="game-fixes.html">Game Fixes</a></li>
+            <li><a href="guide-windows-7-in-2026-security.html">Staying Secure</a></li>
+            <li><a href="guide-windows-7-in-2026-wallpapers-themes.html">Wallpapers &amp; Themes</a></li>
+        </ul></div>
+        <div class="col"><ul>
+            <li class="header"><a href="about.html">About &amp; Socials</a></li>
+            <li><a href="about.html">About XMTLXY</a></li>
+            <li><a href="https://www.tiktok.com/@nt6.1" target="_blank">TikTok</a></li>
+            <li><a href="https://www.youtube.com/@xmtlxy" target="_blank">YouTube</a></li>
+            <li><a href="https://x.com/xmtlxy" target="_blank">Twitter / X</a></li>
+            <li><a href="https://github.com/xmtlxy" target="_blank">GitHub</a></li>
+            <li><a href="https://discord.gg/6FQtHUmU57" target="_blank">Discord</a></li>
+        </ul></div>
+    </div>
+    </div><!-- /frame -->
+
+</div><!-- /page -->
+</div><!-- /sheet-body -->
+
+<!-- ===== footer: the end of the sheet, which fades out into the page ===== -->
+<div id="footer">
+    <a class="f-brand" href="index.html"><img src="images/logo-xweb.png" width="34" height="30" alt="" /><span>XMTLXYweb</span></a>
+    <p class="f-links">&copy; 2026 XMTLXYweb by XMTLXY<span>&middot;</span>Made with Claude Code</p>
+</div>
+</div><!-- /sheet -->
+</body>
+</html>

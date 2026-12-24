@@ -1,0 +1,193 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width" />
+<title>XMTLXYweb &middot; Windows 7 in 2026+: Hardware Requirements</title>
+<link rel="stylesheet" type="text/css" href="css/style.css?v=2026-12-24c" />
+<!--[if !IE]><!-->
+<link rel="stylesheet" type="text/css" href="css/mobile.css?v=2026-12-24b" media="only screen and (max-device-width: 767px)" />
+<!--<![endif]-->
+<link rel="icon" type="image/png" href="images/favicon-xweb.png" />
+</head>
+<body>
+<div id="sheet">
+<div id="sheet-body">
+<div id="page">
+
+    <!-- ===== masthead ===== -->
+    <div id="mast">
+        <a class="brand" href="index.html" title="XMTLXYweb home">
+            <img src="images/logo-xweb.png" width="67" height="60" alt="" />
+            <span>XMTLXYweb</span>
+        </a>
+    </div>
+
+    <!-- ===== nav bar (drop-downs open on hover in IE7+; in IE6 the top links still work) ===== -->
+    <div id="nav">
+        <ul class="clearfix">
+            <li><a class="top" href="index.html">Home</a></li>
+            <li><a class="top has-menu" href="downloads.html">Downloads<em>&#9660;</em></a>
+                <ul>
+                    <li><a href="iso-windows.html">Windows ISO files</a></li>
+                    <li><a href="iso-office.html">Office ISO files</a></li>
+                    <li><a href="downloads.html#software">Software</a></li>
+                    <li class="more"><a href="downloads.html">All downloads</a></li>
+                </ul>
+            </li>
+            <li><a class="top has-menu" href="projects.html">Projects<em>&#9660;</em></a>
+                <ul>
+                    <li><a href="projects.html">xSpec32</a></li>
+                    <li><a href="projects.html">Wave7</a></li>
+                    <li><a href="projects.html">WhatsApp for Windows 7</a></li>
+                    <li><a href="projects.html">PCSX2 for Windows 7</a></li>
+                    <li><a href="projects.html">Reboot Launcher for Legacy Windows</a></li>
+                </ul>
+            </li>
+            <li><a class="top has-menu current" href="guides.html">Guides<em>&#9660;</em></a>
+                <ul>
+                    <li><a href="guide-windows-7-in-2026.html">Windows 7 in 2026+</a></li>
+                    <li><a href="guide-windows-7-in-2026-hardware.html">Hardware Requirements</a></li>
+                    <li><a href="guide-windows-7-in-2026-software.html">Software</a></li>
+                    <li class="sub"><a href="game-fixes.html">Game Fixes</a></li>
+                    <li><a href="guide-windows-7-in-2026-security.html">Staying Secure</a></li>
+                    <li><a href="guide-windows-7-in-2026-wallpapers-themes.html">Wallpapers &amp; Themes</a></li>
+                </ul>
+            </li>
+            <li><a class="top" href="about.html">About</a></li>
+        </ul>
+    </div>
+    <div id="frame">
+
+    <div id="content">
+
+        <div class="panel">
+            <div class="panel-top"></div>
+            <div class="panel-body"><div class="panel-gloss guide clearfix">
+                <h1>Hardware Requirements</h1>
+                <p class="lead">Windows 7 in 2026+ &mdash; everything here is what I've tested or found.</p>
+
+                <div class="guide-box">
+                    <h2>CPU</h2>
+                    <p><strong>Intel:</strong> 6th generation (Skylake) is the last generation with official Windows 7 support. 7th&ndash;9th gen will very likely still work, just unofficially. 10th&ndash;11th gen is more of a gamble &mdash; some boards removed CSM boot, which Windows 7 normally needs to boot at all (see <a href="#uefi">Installing on a pure UEFI PC</a> below). 12th&ndash;14th gen and newer do work, but take more effort: these use a mix of performance and efficiency cores, and Windows 7's scheduler has no concept of that split. Also worth noting &mdash; past 6th gen there are no official integrated GPU drivers either, so you'll need a community driver or a discrete GPU.</p>
+                    <p><strong>AMD:</strong> AMD's last official Windows 7 chipset driver covered the AM4 platform's early boards (A320 / B350 / X370 &mdash; 1st and 2nd-gen Ryzen), driver revision 1.07.07.0725, released in 2019. Ryzen CPUs themselves were never given official Windows 7 driver support by AMD. Unofficially, community-modded chipset drivers extend this further to 3rd-gen Ryzen and X570 / B550 boards.</p>
+                    <p class="warn-note">&#9888; The AMD chipset/CPU support details above were found by AI research, not supplied by the site owner &mdash; treat as unconfirmed until checked. Source: AMD chipset driver release notes, TechPowerUp.</p>
+                    <p><strong>AM5:</strong> AM5 (Ryzen 7000 / 9000) supports Windows 7 too. The main thing you need is USB 3 drivers: the community <a href="https://winraid.level1techs.com/t/solution-win7-8-1-drivers-for-usb-3-0-3-1-controllers-of-new-amd-chipset-systems/33603" target="_blank">CanonKong USB 3 driver</a> covers modern AMD chipsets such as X570, X670 and X870, though there are exceptions &mdash; MSI boards are the safest pick, and ASRock boards are best avoided. More detail: <a href="https://trackerninja.codeberg.page/post/windows-7-power-256-threads-192-gb-ram/" target="_blank">Windows 7 Power: 256 threads / 192 GB RAM</a>.</p>
+                </div>
+
+                <div class="guide-box">
+                    <h2>GPU</h2>
+                    <p><strong>Nvidia:</strong> officially supported all the way up to the RTX 30 series &mdash; yes, that includes the RTX 3090 Ti. RTX 40 and RTX 50 series have no official driver support, but unofficially they work using the <a href="#wddm2">WDDM 2 port</a> below. An RTX 30-series card or older is still the safe bet and will comfortably handle most things you'd actually do on Windows 7.</p>
+                    <p><strong>AMD Radeon:</strong> official support ended with Radeon Software Adrenalin 21.5.2, though AMD later released Adrenalin 22.6.1 specifically to add Windows 7 support for the Radeon RX 6400 and RX 6500 XT &mdash; those two are effectively the last officially-supported Radeon cards. Unofficially, modern Radeon cards work using the <a href="#wddm2">WDDM 2 port</a> below.</p>
+                    <p><strong>Intel Arc:</strong> no official Windows 7 support at all &mdash; Arc's drivers only target Windows 10 and 11. Unofficially, modern Intel graphics including Arc work using the <a href="#wddm2">WDDM 2 port</a> below.</p>
+
+                    <h3 id="wddm2">Newer GPUs: the WDDM 2 backport (unofficial, beta)</h3>
+                    <p>Windows 7 only ships with WDDM 1.1, the older display driver model, which is why modern GPU drivers won't install on it. The <strong>WDDM 2 port</strong> by <strong>EAZY BLACK, VisualEhrmanntraut and kryptik</strong> backports WDDM 2.0 to Windows 7. Download it from <a href="https://w7revived.chefkiss.dev/WDDM2_Backport/Win7/" target="_blank">W7Revived</a>. With it, current drivers can run on Windows 7 &mdash; including <strong>DirectX 12</strong>.</p>
+                    <p>It has been shown working on an <strong>Nvidia RTX 5060</strong> (RTX 40 / 50 series), an <strong>AMD RX 9060 XT</strong> (RX 7000 / 9000 series) and <strong>Intel UHD Graphics 770</strong> (Xe-based integrated graphics). You need a fully updated <strong>Windows 7 SP1</strong> first (use an update pack such as Simplix or UpdatePack7R2), and you have to use the GPU driver from the W7Revived site, not the normal one. Driver packs:</p>
+                    <ul class="features">
+                        <li><span><strong>Nvidia:</strong> 582.35 (RTX 50 and older). Don't change the screen resolution afterwards &mdash; it breaks Aero.</span></li>
+                        <li><span><strong>AMD:</strong> install only <em>one</em> of the two packs, as they conflict &mdash; <strong>Navi</strong> for RDNA (RX 5000 / 6000 / 7000 / 9000, Radeon 660M / 680M / 780M), or <strong>Polaris/Vega</strong> for RX 400 / 500, Vega 56 / 64, Radeon VII and Ryzen with Vega graphics.</span></li>
+                        <li><span><strong>Intel:</strong> HD (Skylake), UHD and Iris Xe packs. On 11th gen and newer, UHD graphics count as Iris Xe.</span></li>
+                    </ul>
+                    <p>The <code>extras</code> folder also has a WDDM 2-compatible VxKex release.</p>
+                    <ol class="steps">
+                        <li><span>From <a href="https://w7revived.chefkiss.dev/WDDM2_Backport/Win7/" target="_blank">W7Revived</a>, download the newest WDDM 2 port (<code>wddm2_&hellip;.7z</code>) and the driver port for your GPU (in the NVIDIA, AMD or Intel folder).</span></li>
+                        <li><span>Install WDDM 2 first. If Windows asks whether to trust the drivers (Atheros and others), tick <strong>&ldquo;Always trust&rdquo;</strong>.</span></li>
+                        <li><span>Reboot.</span></li>
+                        <li><span>Install your GPU driver through <strong>Device Manager</strong> (right-click the display adapter &rarr; Update Driver Software &rarr; Browse my computer).</span></li>
+                    </ol>
+                    <p>Read the README inside the WDDM 2 archive before installing.</p>
+                    <p class="warn-note">&#9888; Not every GPU will work, and this isn't meant to be a stable release &mdash; it's very new (first released 17 November 2026) and still a beta. Even when a GPU is detected, not every feature works: stable gaming performance, every DirectX 12 game, ray tracing, upscaling and the vendors' control panels are still being tested. Try it on a spare install or take a backup first. Sources: the W7Revived download page and <a href="https://wccftech.com/windows-7-can-now-run-nvidia-rtx-50-amd-rx-9000-and-intel-xe-gpus-thanks-to-unofficial-wddm-2-backport-with-directx-12-support-too/" target="_blank">Wccftech</a>.</p>
+                </div>
+
+                <div class="guide-box">
+                    <h2 id="uefi">Installing on a pure UEFI PC</h2>
+                    <p>Newer boards often have no CSM (legacy boot) option at all. Windows 7 can still be installed on them this way:</p>
+                    <ol class="steps">
+                        <li><span>Make a <a href="https://www.hirensbootcd.org/" target="_blank">Hiren's BootCD PE</a> USB stick and copy the <a href="https://dl.bobpony.com/windows/unofficial/Win7forUEFIClass3_x64_en-US.iso" target="_blank">Windows 7 for UEFI Class 3 ISO</a> onto it.</span></li>
+                        <li><span>Download <strong>reBIOS</strong> and flash it to a USB stick or its own partition.</span></li>
+                        <li><span>Boot into Hiren's PE, open <strong>DiskGenius</strong> and convert the disk you want to install Windows 7 on to <strong>MBR</strong>. (This step may not be needed &mdash; not confirmed yet.)</span></li>
+                        <li><span>Open <strong>WinNTSetup</strong>, pick the Windows 7 ISO as the source, select the partition you want to install to, and make sure the EFI (boot) partition is set to that same partition.</span></li>
+                        <li><span>Install. Once it's done, reboot into reBIOS and boot the disk you installed Windows 7 to.</span></li>
+                        <li><span>Go through Windows setup. After that, while still booting through reBIOS, install <a href="#wddm2">WDDM 2.0</a>.</span></li>
+                        <li><span>Reboot and boot normally, without reBIOS &mdash; that's it.</span></li>
+                    </ol>
+                </div>
+
+                <div class="guide-box">
+                    <h2>Storage</h2>
+                    <p>A SATA SSD or HDD works out of the box, no extra steps needed. NVMe drives are the exception &mdash; stock Windows 7 (RTM) can't see an NVMe drive at all during install. You'll need a more up-to-date/patched ISO, or to load an NVMe driver <code>.inf</code> manually from the &ldquo;Load Driver&rdquo; prompt during setup using your install USB/DVD.</p>
+                    <p><strong>Drive not showing up?</strong> On newer boards you may need to turn off <strong>Intel VMD</strong> (Volume Management Device) in the BIOS &mdash; it hides NVMe drives behind Intel's RAID/Optane controller, which Windows 7 has no driver for. The equivalents to check: set the SATA mode to <strong>AHCI</strong> instead of RAID / Intel RST, and on AMD boards turn off <strong>NVMe RAID</strong> mode.</p>
+                </div>
+
+                <div class="guide-box">
+                    <h2>Networking &amp; Audio</h2>
+                    <p><strong>Wi-Fi &amp; Bluetooth:</strong> Intel's wireless and Bluetooth drivers for Windows 7 stopped at version 21.40.5 &mdash; that's the last official release. Newer <strong>Wi-Fi 6 / 6E</strong> cards now have a community port for Windows 7 too (<a href="https://x.com/TheBobPony/status/2066922803945717875" target="_blank">shared by Bob Pony on X</a>).</p>
+                    <p><strong>Realtek audio &amp; LAN:</strong> Realtek (by far the most common Ethernet and onboard audio chipset vendor) never really had one clean &ldquo;final&rdquo; version &mdash; Windows 7-compatible audio and LAN driver builds kept getting released informally for years after the OS's official end of support, so in practice you have a lot more flexibility here than with CPU/GPU drivers. If a newer board's audio (including the headphone jack) or LAN won't install, the Realtek driver is likely easy to port, or one of the drivers on <a href="https://w7revived.chefkiss.dev/" target="_blank">W7Revived</a> may work.</p>
+                    <p class="warn-note">&#9888; The driver cutoff details above were found by AI research, not supplied by the site owner &mdash; treat as unconfirmed until checked. Source: community driver-archive forum threads.</p>
+                </div>
+
+                <div class="guide-box">
+                    <h2>ARGB Lighting</h2>
+                    <p>If your motherboard has no built-in ARGB support (likely on Windows 7-era boards), get a Corsair Commander Node Pro and use <a href="https://downloads.corsair.com/Files/CUE/iCUESetup_3.38.61_release.msi" target="_blank">iCUE 3.x</a> &mdash; that combo lets you control ARGB lighting fine on Windows 7.</p>
+                </div>
+                <p class="buttons">
+                    <a class="btn btn-blue" href="guide-windows-7-in-2026.html"><span>&laquo; Back to Windows 7 in 2026+</span></a>
+                </p>
+
+            </div></div>
+            <div class="panel-bottom"></div>
+        </div>
+
+    </div>
+
+    <!-- ===== sitemap band ===== -->
+    <div id="sitemap" class="clearfix">
+        <div class="explore"><strong>explore:</strong>Everything on XMTLXYweb, in one place.</div>
+        <div class="col"><ul>
+            <li class="header"><a href="downloads.html">Downloads</a></li>
+            <li><a href="iso-windows.html">Windows ISO files</a></li>
+            <li><a href="iso-office.html">Office ISO files</a></li>
+            <li><a href="downloads.html#software">Software</a></li>
+        </ul></div>
+        <div class="col"><ul>
+            <li class="header"><a href="projects.html">Projects</a></li>
+            <li><a href="projects.html">xSpec32</a></li>
+            <li><a href="projects.html">Wave7</a></li>
+            <li><a href="projects.html">WhatsApp for Windows 7</a></li>
+            <li><a href="projects.html">PCSX2 for Windows 7</a></li>
+            <li><a href="projects.html">Reboot Launcher</a></li>
+        </ul></div>
+        <div class="col"><ul>
+            <li class="header"><a href="guide-windows-7-in-2026.html">Windows 7 in 2026+</a></li>
+            <li><a href="guide-windows-7-in-2026-hardware.html">Hardware</a></li>
+            <li><a href="guide-windows-7-in-2026-software.html">Software</a></li>
+            <li class="sub"><a href="game-fixes.html">Game Fixes</a></li>
+            <li><a href="guide-windows-7-in-2026-security.html">Staying Secure</a></li>
+            <li><a href="guide-windows-7-in-2026-wallpapers-themes.html">Wallpapers &amp; Themes</a></li>
+        </ul></div>
+        <div class="col"><ul>
+            <li class="header"><a href="about.html">About &amp; Socials</a></li>
+            <li><a href="about.html">About XMTLXY</a></li>
+            <li><a href="https://www.tiktok.com/@nt6.1" target="_blank">TikTok</a></li>
+            <li><a href="https://www.youtube.com/@xmtlxy" target="_blank">YouTube</a></li>
+            <li><a href="https://x.com/xmtlxy" target="_blank">Twitter / X</a></li>
+            <li><a href="https://github.com/xmtlxy" target="_blank">GitHub</a></li>
+            <li><a href="https://discord.gg/6FQtHUmU57" target="_blank">Discord</a></li>
+        </ul></div>
+    </div>
+    </div><!-- /frame -->
+
+</div><!-- /page -->
+</div><!-- /sheet-body -->
+
+<!-- ===== footer: the end of the sheet, which fades out into the page ===== -->
+<div id="footer">
+    <a class="f-brand" href="index.html"><img src="images/logo-xweb.png" width="34" height="30" alt="" /><span>XMTLXYweb</span></a>
+    <p class="f-links">&copy; 2026 XMTLXYweb by XMTLXY<span>&middot;</span>Made with Claude Code</p>
+</div>
+</div><!-- /sheet -->
+</body>
+</html>

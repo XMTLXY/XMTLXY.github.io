@@ -1,0 +1,219 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width" />
+<title>XMTLXYweb &middot; Game Fixes for Windows 7</title>
+<link rel="stylesheet" type="text/css" href="css/style.css?v=2026-12-24c" />
+<!--[if !IE]><!-->
+<link rel="stylesheet" type="text/css" href="css/mobile.css?v=2026-12-24b" media="only screen and (max-device-width: 767px)" />
+<!--<![endif]-->
+<link rel="icon" type="image/png" href="images/favicon-xweb.png" />
+</head>
+<body>
+<div id="sheet">
+<div id="sheet-body">
+<div id="page">
+
+    <!-- ===== masthead ===== -->
+    <div id="mast">
+        <a class="brand" href="index.html" title="XMTLXYweb home">
+            <img src="images/logo-xweb.png" width="67" height="60" alt="" />
+            <span>XMTLXYweb</span>
+        </a>
+    </div>
+
+    <!-- ===== nav bar ===== -->
+    <div id="nav">
+        <ul class="clearfix">
+            <li><a class="top" href="index.html">Home</a></li>
+            <li><a class="top has-menu" href="downloads.html">Downloads<em>&#9660;</em></a>
+                <ul>
+                    <li><a href="iso-windows.html">Windows ISO files</a></li>
+                    <li><a href="iso-office.html">Office ISO files</a></li>
+                    <li><a href="downloads.html#software">Software</a></li>
+                    <li class="more"><a href="downloads.html">All downloads</a></li>
+                </ul>
+            </li>
+            <li><a class="top has-menu" href="projects.html">Projects<em>&#9660;</em></a>
+                <ul>
+                    <li><a href="projects.html">xSpec32</a></li>
+                    <li><a href="projects.html">Wave7</a></li>
+                    <li><a href="projects.html">WhatsApp for Windows 7</a></li>
+                    <li><a href="projects.html">PCSX2 for Windows 7</a></li>
+                    <li><a href="projects.html">Reboot Launcher for Legacy Windows</a></li>
+                </ul>
+            </li>
+            <li><a class="top has-menu current" href="guides.html">Guides<em>&#9660;</em></a>
+                <ul>
+                    <li><a href="guide-windows-7-in-2026.html">Windows 7 in 2026+</a></li>
+                    <li><a href="guide-windows-7-in-2026-hardware.html">Hardware Requirements</a></li>
+                    <li><a href="guide-windows-7-in-2026-software.html">Software</a></li>
+                    <li class="sub"><a href="game-fixes.html">Game Fixes</a></li>
+                    <li><a href="guide-windows-7-in-2026-security.html">Staying Secure</a></li>
+                    <li><a href="guide-windows-7-in-2026-wallpapers-themes.html">Wallpapers &amp; Themes</a></li>
+                </ul>
+            </li>
+            <li><a class="top" href="about.html">About</a></li>
+        </ul>
+    </div>
+    <div id="frame">
+
+    <div id="content">
+
+        <div class="panel">
+            <div class="panel-top"></div>
+            <div class="panel-body"><div class="panel-gloss guide clearfix">
+                <h1>Game Fixes for Windows 7</h1>
+                <p class="lead">Patches and workarounds to get modern games running on Windows 7 &mdash; everything here is what I've tested or found.</p>
+                <p>Some of these need VxKex. If you haven't used it before, see <a href="guide-windows-7-in-2026-software.html#vxkex">how to set up VxKex</a> first.</p>
+
+                <div class="guide-box">
+                    <h2>Steam</h2>
+                    <ul class="features">
+                        <li><span><strong>Client:</strong> Valve's official client still installs, but game downloads don't work through it. Use the &ldquo;EAZY BLACK&rdquo; Windows 7 backport of Steam instead &mdash; get either <code>SteamDec192025Win7Stable.7z</code> or <code>SteamBetaMay22W7.7z</code> from <a href="https://w7revived.chefkiss.dev/Games/steam/" target="_blank">W7Revived (Games &rarr; steam)</a>.</span></li>
+                        <li><span><strong>Classic look:</strong> <a href="https://github.com/PhantomGamers/sfp" target="_blank">SFP</a> (Millennium does <strong>not</strong> work for this), or <a href="https://github.com/eyedine2/Classic-Steam-Library/" target="_blank">Classic Steam Library</a> for something even closer to old Steam.</span></li>
+                    </ul>
+                </div>
+
+                <div class="guide-box">
+                    <h2>Classic Valve games</h2>
+                    <ul class="features">
+                        <li><span>All the classic, iconic Valve games from that era still work, no patch needed.</span></li>
+                    </ul>
+                </div>
+
+                <div class="guide-box">
+                    <h2>CS2</h2>
+                    <ul class="features">
+                        <li><span>Grab <strong>CS2FixWin7.7z</strong> from <a href="https://w7revived.chefkiss.dev/Games/GameFixes/" target="_blank">W7Revived (Games &rarr; GameFixes)</a>.</span></li>
+                        <li><span>Replace <code>steam.exe</code> and <code>bcryp1.dll</code> in your Steam folder.</span></li>
+                        <li><span>Replace <code>API-MS-WIN-CORE-SYNCH-L1-2-0.dll</code> in <code>System32</code>.</span></li>
+                    </ul>
+                </div>
+
+                <div class="guide-box">
+                    <h2>Minecraft</h2>
+                    <ul class="features">
+                        <li><span>The official launcher isn't updated for Windows 7. Use one of these instead:</span>
+                            <ul class="features" style="margin: 2px 0 0 18px; list-style: circle;">
+                                <li><span><strong><a href="https://multimc.org/" target="_blank">MultiMC</a>:</strong> works as it is, no patching needed.</span></li>
+                                <li><span><strong><a href="https://github.com/modrinth/code/releases/tag/v0.23.6" target="_blank">Modrinth App 0.23.6</a>:</strong> needs <a href="https://github.com/i486/VxKex" target="_blank">VxKex</a> enabled and the <a href="https://archive.org/details/microsoft-edge-web-view-2-runtime-installer-v109.0.1518.78" target="_blank">WebView2 Runtime 109</a> installed.</span></li>
+                            </ul>
+                        </li>
+                        <li><span>The latest Java is still on <a href="https://www.java.com/en/" target="_blank">java.com</a>, and <a href="https://www.oracle.com/in/java/technologies/downloads/#jdk21-windows" target="_blank">Oracle JDK 21</a> runs fine for newer Minecraft releases.</span></li>
+                    </ul>
+                </div>
+
+                <div class="guide-box">
+                    <h2>Roblox</h2>
+                    <ul class="features">
+                        <li><span>Use <a href="https://github.com/Zephkek/Blox7" target="_blank">Blox7</a> (64-bit only, no VxKex needed): <a href="https://github.com/Zephkek/Blox7/releases/latest" target="_blank">download</a> and run <code>Blox7.exe</code>, press Play, then sign in.</span></li>
+                        <li><span>It's what I use. It's unofficial, and runs the Android version of Roblox on Windows.</span></li>
+                        <li><span><strong>Roblox Studio:</strong> use <code>Studio7.exe</code> from the same page.</span></li>
+                    </ul>
+                </div>
+
+                <div class="guide-box">
+                    <h2>EA games</h2>
+                    <ul class="features">
+                        <li><span>Needs a patch, not released yet.</span></li>
+                    </ul>
+                </div>
+
+                <div class="guide-box">
+                    <h2>GTA IV &amp; Rockstar games</h2>
+                    <ul class="features">
+                        <li><span>Needs a patch, not released yet.</span></li>
+                    </ul>
+                </div>
+
+                <div class="guide-box">
+                    <h2>Paradox games</h2>
+                    <ul class="features">
+                        <li><span><strong>Hearts of Iron IV (HOI4):</strong> the latest Paradox Launcher doesn't work on Windows 7, so use this older one:</span>
+                            <ol class="steps" style="margin: 2px 0 4px 26px;">
+                                <li><span>Install <a href="https://launcher.paradoxinteractive.com/v2/paradox-launcher-installer-2026_10.exe" target="_blank">Paradox Launcher 2026.10</a>.</span></li>
+                                <li><span>In Windows Firewall, add an outbound rule that blocks <code>cpatch.exe</code>. It's in the launcher's <code>launcher-v2.2026.10</code> folder.</span></li>
+                                <li><span>In the game's folder, right-click <code>dowser.exe</code> &rarr; Properties &rarr; <strong>VxKex</strong> tab, and enable <a href="https://github.com/i486/VxKex" target="_blank">VxKex</a>.</span></li>
+                                <li><span>Start the game as normal.</span></li>
+                            </ol>
+                        </li>
+                        <li><span><strong>Cities: Skylines:</strong> should work without any patches.</span></li>
+                    </ul>
+                </div>
+
+                <div class="guide-box">
+                    <h2>Drunken Goddess Reflux</h2>
+                    <ul class="features">
+                        <li><span>Needs a patch, not released yet.</span></li>
+                    </ul>
+                </div>
+
+                <div class="guide-box">
+                    <h2>Escape the Backrooms</h2>
+                    <ul class="features">
+                        <li><span>Works with <a href="https://github.com/i486/VxKex" target="_blank">VxKex</a>.</span></li>
+                    </ul>
+                </div>
+
+                <p class="buttons">
+                    <a class="btn btn-blue" href="guide-windows-7-in-2026-software.html"><span>&laquo; Back to Software</span></a>
+                </p>
+
+            </div></div>
+            <div class="panel-bottom"></div>
+        </div>
+
+    </div>
+
+    <!-- ===== sitemap band ===== -->
+    <div id="sitemap" class="clearfix">
+        <div class="explore"><strong>explore:</strong>Everything on XMTLXYweb, in one place.</div>
+        <div class="col"><ul>
+            <li class="header"><a href="downloads.html">Downloads</a></li>
+            <li><a href="iso-windows.html">Windows ISO files</a></li>
+            <li><a href="iso-office.html">Office ISO files</a></li>
+            <li><a href="downloads.html#software">Software</a></li>
+        </ul></div>
+        <div class="col"><ul>
+            <li class="header"><a href="projects.html">Projects</a></li>
+            <li><a href="projects.html">xSpec32</a></li>
+            <li><a href="projects.html">Wave7</a></li>
+            <li><a href="projects.html">WhatsApp for Windows 7</a></li>
+            <li><a href="projects.html">PCSX2 for Windows 7</a></li>
+            <li><a href="projects.html">Reboot Launcher</a></li>
+        </ul></div>
+        <div class="col"><ul>
+            <li class="header"><a href="guide-windows-7-in-2026.html">Windows 7 in 2026+</a></li>
+            <li><a href="guide-windows-7-in-2026-hardware.html">Hardware</a></li>
+            <li><a href="guide-windows-7-in-2026-software.html">Software</a></li>
+            <li class="sub"><a href="game-fixes.html">Game Fixes</a></li>
+            <li><a href="guide-windows-7-in-2026-security.html">Staying Secure</a></li>
+            <li><a href="guide-windows-7-in-2026-wallpapers-themes.html">Wallpapers &amp; Themes</a></li>
+        </ul></div>
+        <div class="col"><ul>
+            <li class="header"><a href="about.html">About &amp; Socials</a></li>
+            <li><a href="about.html">About XMTLXY</a></li>
+            <li><a href="https://www.tiktok.com/@nt6.1" target="_blank">TikTok</a></li>
+            <li><a href="https://www.youtube.com/@xmtlxy" target="_blank">YouTube</a></li>
+            <li><a href="https://x.com/xmtlxy" target="_blank">Twitter / X</a></li>
+            <li><a href="https://github.com/xmtlxy" target="_blank">GitHub</a></li>
+            <li><a href="https://discord.gg/6FQtHUmU57" target="_blank">Discord</a></li>
+        </ul></div>
+    </div>
+    </div><!-- /frame -->
+
+</div><!-- /page -->
+</div><!-- /sheet-body -->
+
+<!-- ===== footer: the end of the sheet, which fades out into the page ===== -->
+<div id="footer">
+    <a class="f-brand" href="index.html"><img src="images/logo-xweb.png" width="34" height="30" alt="" /><span>XMTLXYweb</span></a>
+    <p class="f-links">&copy; 2026 XMTLXYweb by XMTLXY<span>&middot;</span>Made with Claude Code</p>
+</div>
+</div><!-- /sheet -->
+</body>
+</html>

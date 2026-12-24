@@ -1,0 +1,170 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width" />
+<title>XMTLXYweb &middot; Windows 7 in 2026+ Guide</title>
+<link rel="stylesheet" type="text/css" href="css/style.css?v=2026-12-24c" />
+<!--[if !IE]><!-->
+<link rel="stylesheet" type="text/css" href="css/mobile.css?v=2026-12-24b" media="only screen and (max-device-width: 767px)" />
+<!--<![endif]-->
+<link rel="icon" type="image/png" href="images/favicon-xweb.png" />
+</head>
+<body>
+<div id="sheet">
+<div id="sheet-body">
+<div id="page">
+
+    <!-- ===== masthead ===== -->
+    <div id="mast">
+        <a class="brand" href="index.html" title="XMTLXYweb home">
+            <img src="images/logo-xweb.png" width="67" height="60" alt="" />
+            <span>XMTLXYweb</span>
+        </a>
+    </div>
+
+    <!-- ===== nav bar (drop-downs open on hover in IE7+; in IE6 the top links still work) ===== -->
+    <div id="nav">
+        <ul class="clearfix">
+            <li><a class="top" href="index.html">Home</a></li>
+            <li><a class="top has-menu" href="downloads.html">Downloads<em>&#9660;</em></a>
+                <ul>
+                    <li><a href="iso-windows.html">Windows ISO files</a></li>
+                    <li><a href="iso-office.html">Office ISO files</a></li>
+                    <li><a href="downloads.html#software">Software</a></li>
+                    <li class="more"><a href="downloads.html">All downloads</a></li>
+                </ul>
+            </li>
+            <li><a class="top has-menu" href="projects.html">Projects<em>&#9660;</em></a>
+                <ul>
+                    <li><a href="projects.html">xSpec32</a></li>
+                    <li><a href="projects.html">Wave7</a></li>
+                    <li><a href="projects.html">WhatsApp for Windows 7</a></li>
+                    <li><a href="projects.html">PCSX2 for Windows 7</a></li>
+                    <li><a href="projects.html">Reboot Launcher for Legacy Windows</a></li>
+                </ul>
+            </li>
+            <li><a class="top has-menu current" href="guides.html">Guides<em>&#9660;</em></a>
+                <ul>
+                    <li><a href="guide-windows-7-in-2026.html">Windows 7 in 2026+</a></li>
+                    <li><a href="guide-windows-7-in-2026-hardware.html">Hardware Requirements</a></li>
+                    <li><a href="guide-windows-7-in-2026-software.html">Software</a></li>
+                    <li class="sub"><a href="game-fixes.html">Game Fixes</a></li>
+                    <li><a href="guide-windows-7-in-2026-security.html">Staying Secure</a></li>
+                    <li><a href="guide-windows-7-in-2026-wallpapers-themes.html">Wallpapers &amp; Themes</a></li>
+                </ul>
+            </li>
+            <li><a class="top" href="about.html">About</a></li>
+        </ul>
+    </div>
+    <div id="frame">
+
+    <div id="content">
+
+        <div class="panel">
+            <div class="panel-top"></div>
+            <div class="panel-body"><div class="panel-gloss guide clearfix">
+                <h1>Windows 7 in 2026+</h1>
+                <p class="lead">Keeping Windows 7 usable in 2026 &mdash; the hardware it'll actually run on, the software that still works (or has a modern backport), and staying reasonably secure while you're on it. Everything in this guide is what I've tested or found.</p>
+
+                <h2>About Windows 7</h2>
+                <p>Windows 7 launched on October 22, 2009. Mainstream support (new features, non-critical fixes) ended on January 13, 2015, and regular Extended Support &mdash; the free security updates most people think of as &ldquo;support&rdquo; &mdash; ended on January 14, 2020. Businesses could pay for Extended Security Updates (ESU) beyond that, which ran for three more years and stopped for good on January 10, 2023. There's been no official update of any kind since.</p>
+
+                <h2>Core Setup Steps</h2>
+                <p><strong>1. Get a reliable ISO.</strong> Grab a stock Windows 7 ISO &mdash; not one of the custom &ldquo;loaded&rdquo; ISOs full of bloat or random unnecessary drivers, unless you actually need one. The <a href="iso-windows-7.html">Windows 7 ISO Downloads</a> page on this site is the safest place to start &mdash; the links go through <a href="https://files.rg-adguard.net/" target="_blank">rg-adguard.net</a>, which lists Microsoft's official files with a SHA-256 code for each one, so you can check your download is the real thing.</p>
+                <p><strong>2. Make your install media.</strong> Mount the ISO to a USB drive with <a href="https://rufus.ie/" target="_blank">Rufus</a>, or burn it to a DVD with <a href="https://www.poweriso.com/" target="_blank">PowerISO</a> or <a href="https://www.imgburn.com/" target="_blank">ImgBurn</a>.</p>
+                <p><strong>3. Install, then get your drivers sorted.</strong> Once Windows 7 is installed, get every driver your PC needs installed before doing anything else.</p>
+                <p><strong>4. Connect to the internet and update.</strong> After that, don't be afraid to go online &mdash; open Internet Explorer and grab a modern browser: <a href="https://github.com/win32ss/supermium" target="_blank">Supermium</a>, <a href="https://www.mypal-browser.org/" target="_blank">MyPal</a> or <a href="https://www.palemoon.org/" target="_blank">Pale Moon</a>. Right after that, download <a href="https://legacyupdate.net/" target="_blank">Legacy Update</a>, install it, and fully update your system for the latest security patches and best app support.</p>
+                <p><strong>5. Make a restore point.</strong> Once everything works, right-click Computer &rarr; Properties &rarr; System protection &rarr; Create. Make another one before you install new drivers or patches, so you can go back if something breaks. It's what I use, but it doesn't back up your files, so copy anything important to another drive.</p>
+
+                <h2 class="dl-section">Guide Sections</h2>
+                <table class="downloads" cellspacing="0" summary="Windows 7 in 2026+ guide sections">
+                    <thead>
+                        <tr>
+                            <th class="first" colspan="2">Section</th>
+                            <th class="last">&nbsp;</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="dl-icon-cell"><span class="gs-icon gs-hw"></span></td>
+                            <td class="dl-name"><strong>Hardware Requirements</strong><span>CPU, GPU, storage, networking and drivers &mdash; what I've tested or found to work, officially and unofficially</span></td>
+                            <td class="dl-action"><a class="btn btn-blue" href="guide-windows-7-in-2026-hardware.html"><span>Open &raquo;</span></a></td>
+                        </tr>
+                        <tr>
+                            <td class="dl-icon-cell"><span class="gs-icon gs-sw"></span></td>
+                            <td class="dl-name"><strong>Software &mdash; What Still Works</strong><span>Browsers, Office, apps, games and emulators I've tested or found that still work today</span></td>
+                            <td class="dl-action"><a class="btn btn-blue" href="guide-windows-7-in-2026-software.html"><span>Open &raquo;</span></a></td>
+                        </tr>
+                        <tr>
+                            <td class="dl-icon-cell"><span class="gs-icon gs-sec"></span></td>
+                            <td class="dl-name"><strong>Staying Secure</strong><span>What I've found on safe networks, scanning third-party files, and whether you need antivirus</span></td>
+                            <td class="dl-action"><a class="btn btn-blue" href="guide-windows-7-in-2026-security.html"><span>Open &raquo;</span></a></td>
+                        </tr>
+                        <tr>
+                            <td class="dl-icon-cell"><span class="gs-icon gs-theme"></span></td>
+                            <td class="dl-name"><strong>Wallpapers &amp; Themes</strong><span>Where to find sidebar gadgets for Windows 7</span></td>
+                            <td class="dl-action"><a class="btn btn-blue" href="guide-windows-7-in-2026-wallpapers-themes.html"><span>Open &raquo;</span></a></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="buttons">
+                    <a class="btn btn-blue" href="guides.html"><span>&laquo; Back to Guides</span></a>
+                </p>
+
+            </div></div>
+            <div class="panel-bottom"></div>
+        </div>
+
+    </div>
+
+    <!-- ===== sitemap band ===== -->
+    <div id="sitemap" class="clearfix">
+        <div class="explore"><strong>explore:</strong>Everything on XMTLXYweb, in one place.</div>
+        <div class="col"><ul>
+            <li class="header"><a href="downloads.html">Downloads</a></li>
+            <li><a href="iso-windows.html">Windows ISO files</a></li>
+            <li><a href="iso-office.html">Office ISO files</a></li>
+            <li><a href="downloads.html#software">Software</a></li>
+        </ul></div>
+        <div class="col"><ul>
+            <li class="header"><a href="projects.html">Projects</a></li>
+            <li><a href="projects.html">xSpec32</a></li>
+            <li><a href="projects.html">Wave7</a></li>
+            <li><a href="projects.html">WhatsApp for Windows 7</a></li>
+            <li><a href="projects.html">PCSX2 for Windows 7</a></li>
+            <li><a href="projects.html">Reboot Launcher</a></li>
+        </ul></div>
+        <div class="col"><ul>
+            <li class="header"><a href="guide-windows-7-in-2026.html">Windows 7 in 2026+</a></li>
+            <li><a href="guide-windows-7-in-2026-hardware.html">Hardware</a></li>
+            <li><a href="guide-windows-7-in-2026-software.html">Software</a></li>
+            <li class="sub"><a href="game-fixes.html">Game Fixes</a></li>
+            <li><a href="guide-windows-7-in-2026-security.html">Staying Secure</a></li>
+            <li><a href="guide-windows-7-in-2026-wallpapers-themes.html">Wallpapers &amp; Themes</a></li>
+        </ul></div>
+        <div class="col"><ul>
+            <li class="header"><a href="about.html">About &amp; Socials</a></li>
+            <li><a href="about.html">About XMTLXY</a></li>
+            <li><a href="https://www.tiktok.com/@nt6.1" target="_blank">TikTok</a></li>
+            <li><a href="https://www.youtube.com/@xmtlxy" target="_blank">YouTube</a></li>
+            <li><a href="https://x.com/xmtlxy" target="_blank">Twitter / X</a></li>
+            <li><a href="https://github.com/xmtlxy" target="_blank">GitHub</a></li>
+            <li><a href="https://discord.gg/6FQtHUmU57" target="_blank">Discord</a></li>
+        </ul></div>
+    </div>
+    </div><!-- /frame -->
+
+</div><!-- /page -->
+</div><!-- /sheet-body -->
+
+<!-- ===== footer: the end of the sheet, which fades out into the page ===== -->
+<div id="footer">
+    <a class="f-brand" href="index.html"><img src="images/logo-xweb.png" width="34" height="30" alt="" /><span>XMTLXYweb</span></a>
+    <p class="f-links">&copy; 2026 XMTLXYweb by XMTLXY<span>&middot;</span>Made with Claude Code</p>
+</div>
+</div><!-- /sheet -->
+</body>
+</html>
