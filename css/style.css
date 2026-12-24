@@ -112,6 +112,9 @@ table { border-collapse: collapse; }
 #nav li ul a { display: block; padding: 4px 14px; color: #1d3f6e; font-size: 12px; }
 #nav li ul a:hover { background: #e6eff9; text-decoration: none; }
 #nav li ul li.more { margin-top: 4px; padding-top: 4px; border-top: 1px solid #dde5ef; }
+/* a page that belongs under the one above it (Game Fixes under Software) */
+#nav li ul li.sub a { padding-left: 28px; }
+#sitemap .col li.sub { padding-left: 10px; }
 
 
 /* =========================================================================
@@ -522,14 +525,16 @@ h3.dl-sub {
     border: 1px solid #c4d2e3;
 }
 .guide-box h2 { margin-top: 0; }
-/* two guide-boxes side by side (Software page) */
-.gb-row { overflow: hidden; _zoom: 1; }
-.gb-left  { float: left;  width: 48.8%; }
-.gb-right { float: right; width: 48.8%; }
+/* two guide-boxes side by side, always equal height (Software page).
+   A real table, because IE6/7 have no display: table-cell. */
+.gb-table { width: 100%; margin: 0 0 16px; border-collapse: separate; table-layout: fixed; }
+.gb-table td { vertical-align: top; }
+.gb-table td.gb-gap { width: 22px; padding: 0; }
 .guide ol.steps { margin: 0 0 12px 26px; list-style: decimal; color: #0e5bb5; }
 .guide ol.steps li { padding: 2px 0; }
 .guide ol.steps li span { color: #333; }
 .guide code {
+    line-height: 1;   /* so a line with code in it is no taller than the others */
     padding: 0 3px;
     background: #eef2f7;
     border: 1px solid #d4dde8;
@@ -542,6 +547,9 @@ h3.dl-sub {
 ul.features { margin: 0 0 12px 18px; list-style: square; color: #0e5bb5; }
 ul.features li { padding: 2px 0; }
 ul.features li span { color: #333; }
+/* game status on the Software page */
+ul.features li em.unpatched { color: #2a7d1f; font-style: normal; font-weight: bold; }
+ul.features li em.patched { color: #c0282d; font-style: normal; font-weight: bold; }
 
 /* tags */
 .tags { margin-bottom: 6px; }

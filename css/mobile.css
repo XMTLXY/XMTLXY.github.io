@@ -1,0 +1,207 @@
+/* =========================================================================
+   mobile.css  -  phone layout, loaded AFTER style.css  (2026-12-24)
+   -------------------------------------------------------------------------
+   Only phones ever use this file. Pages link it like this:
+
+     <!--[if !IE]><!-->
+     <link rel="stylesheet" type="text/css" href="css/mobile.css?v=..."
+           media="only screen and (max-device-width: 767px)" />
+     <!--<![endif]-->
+
+   - IE5-9 treat that as a comment, so they never load it.
+   - max-DEVICE-width asks about the screen, not the window, so making the
+     window narrow on a computer doesn't switch layouts.
+   That's why this file (and only this file) may use CSS3: gradients, flexbox
+   and rounded corners stand in for the fixed-size images. The colours are
+   sampled from the t2010-* images they replace.
+   ========================================================================= */
+
+/* ---------- base ---------------------------------------------------------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { font-size: 15px; line-height: 1.5; }
+#sheet { width: auto; }
+#sheet-body { padding: 0; background: none; }
+
+/* ---------- masthead + nav ------------------------------------------------ */
+#mast .brand { left: 10px; }
+#mast .brand span { font-size: 27px; }
+
+#nav { height: 44px; background: linear-gradient(#4a6a96 0, #294772 23%, #1a355e 50%, #11294f 51%, #132d54 97%, #06132a 100%); }
+#nav ul { display: flex; padding: 0; }
+#nav li { float: none; flex: 1 1 auto; }
+#nav li a.top, #nav li a.has-menu { height: 44px; padding: 0 4px; font-size: 14px; line-height: 44px; text-align: center; }
+#nav li a.top:hover, #nav li:hover a.top { background: none; }
+#nav li a.current, #nav li:hover a.current { background: linear-gradient(#fff, #f0f5fa); }
+/* no hover on a phone: the top links open pages that list the same things */
+#nav li a.has-menu em { display: none; }
+#nav li ul, #nav li:hover ul { display: none; }
+
+/* ---------- buttons ------------------------------------------------------- */
+a.cta, a.cta:hover, .btn, .btn:hover {
+    box-sizing: border-box;
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid #06132a;
+    border-radius: 4px;
+    background: linear-gradient(#5b7cab 0, #44679d 25%, #2f5288 50%, #234576 51%, #1d3f71 100%);
+    color: #fff;
+    font-size: 15px;
+    line-height: 42px;
+    text-align: center;
+}
+a.cta, a.cta:hover, .btn-blue, .btn-blue:hover {
+    border-color: #a9bad0;
+    background: linear-gradient(#fefefe 0, #f6f8fb 49%, #edf1f6 50%, #e9eef5 100%);
+    color: #10305f;
+}
+a.cta-blue, a.cta-blue:hover {
+    border-color: #06132a;
+    background: linear-gradient(#5b7cab 0, #44679d 25%, #2f5288 50%, #234576 51%, #1d3f71 100%);
+    color: #fff;
+}
+a.cta span, a.cta:hover span, .btn span, .btn:hover span,
+.btn-blue span, .btn-blue:hover span { height: auto; padding: 0; background: none; line-height: inherit; }
+
+/* ---------- home page ----------------------------------------------------- */
+#hero { height: auto; padding: 22px 16px 14px; background: linear-gradient(#5f6a84 0, #3a4a6e 25%, #163159 50%, #112a51 70%, #0a1c3a 100%); }
+#hero .hero-text { position: static; width: auto; }
+#hero h1 { font-size: 27px; line-height: 33px; }
+#hero .hero-art { display: none; }        /* the same logo is just above, in the masthead */
+#hero p.ctas { height: auto; }
+#hero p.ctas a.cta { float: none; display: block; margin: 0 0 10px; }
+#hero .hero-small { position: static; font-size: 12px; }
+
+#infobar { display: flex; flex-wrap: wrap; height: auto; padding: 0 8px; background: #f1f5fa; border-bottom: 1px solid #d4dde8; font-size: 14px; }
+#infobar strong, #infobar span { display: none; }
+#infobar a { flex: 1 1 auto; padding: 0 6px; line-height: 44px; text-align: center; white-space: nowrap; }
+
+#promos { padding: 14px 12px 4px; }
+#promo-cards, #highlights { float: none; width: auto; }
+
+/* cards: icon on the left, text beside it, full width */
+.promo, .pcard {
+    float: none;
+    box-sizing: border-box;
+    width: auto;
+    height: auto;
+    min-height: 92px;
+    margin: 0 0 10px;
+    padding: 12px 14px 8px 88px;
+    border: 1px solid #b9c8db;
+    border-radius: 5px;
+    background: linear-gradient(#fff 0, #f8fafd 32%, #e6edf5 50%, #eff3f9 100%);
+}
+.promo h3, .promo p, .promo a.more { position: static; }
+.promo h3 { font-size: 17px; line-height: 22px; }
+.promo p, .pcard p { padding: 0; font-size: 14px; line-height: 1.4; }
+.promo a.more { display: block; font-size: 14px; line-height: 40px; }
+.pcard { min-height: 104px; }
+.pcard .ico-proj { left: 12px; top: 10px; }
+.pcard h3 { font-size: 16px; line-height: 22px; }
+.pcard h3 a { display: block; padding: 4px 0; }
+#projects-strip { padding-top: 8px; }
+
+#highlights { margin: 8px 0 12px; }
+#highlights h6 { border-radius: 5px 5px 0 0; background: linear-gradient(#32527d 0, #294772 25%, #1d3a64 49%, #163057 51%, #112950 100%); }
+#highlights .hl-foot { box-sizing: border-box; border: 1px solid #c4d2e3; border-top: 0; border-radius: 0 0 5px 5px; background: #fff; }
+#highlights li em { font-size: 13px; }
+
+/* ---------- content pages ------------------------------------------------- */
+#content { padding: 16px 14px 8px; }
+.small { font-size: 13px; }
+
+/* download tables: each row becomes a block, so nothing scrolls sideways.
+   Rowspans stop mattering, so an edition's versions just follow its name. */
+table.downloads, table.downloads tbody { display: block; }
+table.downloads thead { display: none; }
+table.downloads { border-top: 2px solid #1d3f71; }
+table.downloads tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #c4d2e3;
+}
+table.downloads tr.ver-mid { border-bottom: 1px dotted #c4d2e3; }
+table.downloads td { display: block; box-sizing: border-box; padding: 0; }
+table.downloads tr td, table.downloads tr.ver-mid td, table.downloads td.dl-group { border: 0; }
+table.downloads tr:hover td { background: none; }
+table.downloads td.dl-icon-cell { flex: 0 0 72px; width: 72px; padding: 0; }
+table.downloads td.dl-name { flex: 0 0 calc(100% - 72px); min-width: 0; }
+table.downloads td.dl-name strong { font-size: 17px; }
+table.downloads td.dl-name span { font-size: 14px; }
+table.downloads td.dl-ver { flex: 1 0 65%; padding: 8px 8px 0 0; font-size: 14px; }
+table.downloads td.dl-size { flex: 0 0 auto; padding: 8px 0 0; font-size: 14px; }
+table.downloads td.dl-action { flex: 1 0 100%; padding-top: 10px; }
+table.downloads td.dl-type { flex: 1 0 40%; padding: 8px 4px 0; }
+table.downloads td.dl-action .btn, table.downloads td.dl-type .btn { display: block; margin: 0; }
+.na { font-size: 14px; }
+select.ver-pick { max-width: 100%; height: 44px; font-size: 16px; }   /* under 16px, iPhones zoom in */
+/* the header row is hidden, so tables that need its words get a class:
+   m-file = Version / Size;  download columns: m-oem = OEM / Retail,
+   m-full = Full / Upgrade,  m-bit = 32-bit / 64-bit */
+table.m-file td.dl-ver { flex: 0 0 auto; padding: 2px 0 0 72px; }
+table.m-file td.dl-size { flex: 1 1 auto; padding: 2px 0 0; }
+table.m-file td.dl-ver:before { content: "Version "; }
+table.m-file td.dl-size:before { content: "\00a0\00b7\00a0 "; }
+table.m-oem td.dl-type:before, table.m-full td.dl-type:before, table.m-bit td.dl-type:before {
+    display: block; margin-bottom: 2px; color: #24497e; font-size: 13px; font-weight: bold; text-align: center;
+}
+table.m-oem td.dl-type:before { content: "Retail"; }
+table.m-oem td.dl-type:nth-last-child(2):before { content: "OEM"; }
+table.m-full td.dl-type:before { content: "Upgrade"; }
+table.m-full td.dl-type:nth-last-child(2):before { content: "Full"; }
+table.m-bit td.dl-type:before { content: "64-bit"; }
+table.m-bit td.dl-type:nth-last-child(2):before { content: "32-bit"; }
+table.downloads td.dl-type .btn + .btn { margin-top: 6px; }   /* UK + US, several CDs */
+
+/* columns and side-by-side boxes stack */
+.gb-table, .gb-table tbody, .gb-table tr, .gb-table td.guide-box { display: block; }
+.gb-table { margin: 0; }
+.gb-table td.gb-gap { display: none; }
+.col-main, .col-side, .col-third { float: none; display: block; width: auto; margin-right: 0; }
+.guide-box { padding: 12px 14px 2px; }
+.guide code { overflow-wrap: anywhere; font-size: 14px; }
+.warn-note, .tag { font-size: 14px; }
+
+/* guides page card */
+a.tile {
+    float: none; display: block; box-sizing: border-box; width: auto; height: auto; min-height: 96px;
+    margin: 0 0 10px; padding: 12px 14px 12px 104px;
+    border: 1px solid #b9c8db; border-radius: 5px;
+    background: linear-gradient(#fff 0, #f8fafd 32%, #e6edf5 50%, #eff3f9 100%);
+}
+a.tile strong, a.tile em { position: static; display: block; }
+a.tile strong { font-size: 17px; line-height: 24px; }
+a.tile em { font-size: 14px; line-height: 1.4; }
+
+/* projects */
+.project { padding: 14px 14px 6px; }
+.project-icon { position: static; float: left; margin: 0 12px 0 0; }
+.project ul.features, .project .tags, .project .buttons, .project .warn-note { clear: left; }
+.project .lead { overflow: hidden; }
+.project-small p { font-size: 14px; }
+
+/* about */
+.about-photo { float: none; display: block; margin: 0 auto 6px; }
+a.social-card, a.social-card:hover {
+    float: none; display: block; box-sizing: border-box; width: auto; height: auto; min-height: 104px;
+    margin: 0 0 10px; padding-bottom: 12px;
+    border: 1px solid #b9c8db; border-radius: 5px;
+    background: linear-gradient(#fff 0, #f8fafd 32%, #e6edf5 50%, #eff3f9 100%);
+}
+a.social-card .handle, a.social-card .go { font-size: 14px; }
+
+/* ---------- sitemap + footer ---------------------------------------------- */
+#sitemap { display: flex; flex-wrap: wrap; padding: 16px 14px 8px; }
+#sitemap:after { display: none; }
+#sitemap .explore { float: none; flex: 1 0 100%; width: auto; margin-bottom: 6px; font-size: 14px; }
+#sitemap .col { float: none; flex: 0 0 50%; box-sizing: border-box; width: 50%; margin: 0 0 10px; padding-right: 10px; }
+#sitemap .col li, #sitemap .col li.sub { padding: 0; }
+#sitemap .col li a, #sitemap .col li.header a { display: block; padding: 10px 0; font-size: 14px; line-height: 20px; }
+#sitemap .col li.sub a { padding-left: 14px; }
+
+#footer { height: auto; padding: 14px 14px 26px; background: linear-gradient(#e6ecf3, #dfe3e9); text-align: center; }
+#footer .f-brand, #footer .f-links { position: static; }
+#footer .f-brand { display: inline-block; padding: 6px 0; }
+#footer .f-links { clear: both; font-size: 13px; }
